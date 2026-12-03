@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-03",
+  "note": "Test stock list. Edit this file to add, change or remove listings. price is in rand; use null for POA. branch is Boksburg or George.",
+  "items": [
+    { "id": "1kd", "name": "Toyota 3.0 D4D", "code": "1KD", "make": "Toyota", "category": "Engines", "price": 63000, "branch": "Boksburg" },
+    { "id": "1gr", "name": "Toyota 4.0 V6", "code": "1GR", "make": "Toyota", "category": "Engines", "price": 65000, "branch": "Boksburg" },
+    { "id": "bub", "name": "VW 3.2 VR6", "code": "BUB", "make": "VW", "category": "Engines", "price": 28000, "branch": "Boksburg" },
+    { "id": "z14xep", "name": "Opel 1.4", "code": "Z14XEP", "make": "Opel", "category": "Engines", "price": 16500, "branch": "Boksburg" }
+  ]
+}
