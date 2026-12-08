@@ -67,7 +67,7 @@ With no code, the **Model** box lists the selected make's models. Unknown codes 
 | Vehicle age | ≤3 yrs ×1.35 · 4–6 ×1.15 · 7–10 ×1.0 · 11–15 ×0.85 · 16+ ×0.7 |
 | Market adjust | −40% to +60% (Settings) |
 
-The base price book (200+ parts) lives in the `P` array in `ui/index.html`. Each row is `[name, category, low, high, search aliases]` for a standard car in good used condition, 7–10 years old. These are rough starting figures. Tune them against real JEG sales.
+The base price book (430+ parts) lives in the `P` array in `ui/index.html`. Each row is `[name, category, low, high, search aliases]` for a standard car in good used condition, 7–10 years old. These are rough starting figures. Tune them against real JEG sales.
 
 ### AI second opinion (optional)
 
