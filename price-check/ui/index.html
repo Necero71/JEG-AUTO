@@ -644,7 +644,7 @@ $("btnClear").onclick=()=>{S.quote=[];save();renderQ()};
 $("btnCopyQuote").onclick=()=>{if(!S.quote.length)return toast("Quote is empty");
   const tot=S.quote.reduce((a,q)=>a+q.qty*q.price,0);
   const txt=`*Used parts quote*\n\n${S.quote.map(q=>`• ${q.qty>1?q.qty+"× ":""}${q.name} – ${q.veh} (${q.cond}): ${fmt(q.qty*q.price)}`).join("\n")}\n\n*Total: ${fmt(tot)}*\n${S.foot}`;
-  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({text:txt}).catch(()=>{});return}copy(txt)};
+  if(window.AndroidShare){AndroidShare.share(txt);return}if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({text:txt}).catch(()=>{});return}copy(txt)};
 $("recent").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=S.recent[+b.dataset.r];$("q").value=r.code||"";$("make").value=r.make||"";$("year").value=r.year||"";$("model").value=r.model||"";pick(r.i)};
 const set=()=>{$("oAdj").textContent=(S.adj>0?"+":"")+S.adj+"%";$("oBuy").textContent=S.buy+"%"};
 $("btnSettings").onclick=()=>{$("sAdj").value=S.adj;$("sBuy").value=S.buy;$("sFoot").value=S.foot;$("sKey").value=S.key;set();$("modal").hidden=false};

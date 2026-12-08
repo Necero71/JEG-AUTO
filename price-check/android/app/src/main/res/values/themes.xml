@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jeg_black">#080E0E</color>
+    <style name="JegTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/jeg_black</item>
+        <item name="android:statusBarColor">@color/jeg_black</item>
+        <item name="android:navigationBarColor">@color/jeg_black</item>
+        <item name="android:colorAccent">#FDE901</item>
+    </style>
+</resources>

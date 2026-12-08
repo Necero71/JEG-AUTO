@@ -24,6 +24,21 @@ The same app runs as an installable web app from GitHub Pages:
 
 After changing `ui/index.html`, run `python3 build-web.py` to regenerate `index.html`, `manifest.webmanifest` and `sw.js`, then rebuild the exe.
 
+## Android app (APK)
+
+`JEG-Price-Check.apk` is a signed Android app (Android 7.0+). It runs the same UI offline, and **Send to WhatsApp** opens Android's share menu.
+
+**Install:** copy the APK to the phone and tap it. When asked, allow **Install unknown apps** for the app you opened it from (Chrome, Files or WhatsApp). Play Protect may warn that the app is from an unknown developer: tap **More details → Install anyway**.
+
+**Build:**
+```bash
+python3 build-android.py                   # copies ui/ into app assets + makes launcher icons
+cd android && echo "sdk.dir=$ANDROID_HOME" > local.properties
+JEG_KEYSTORE=/path/jeg-release.jks JEG_KEYSTORE_PASS=... gradle assembleRelease
+# → android/app/build/outputs/apk/release/app-release.apk
+```
+The signing key (`jeg-release.jks`) is **not** in the repo. Keep it safe: every future update has to be signed with the same key, or phones will make you uninstall the old version first.
+
 ## How it works
 
 1. **Search a part**, e.g. `Hilux 2016 alternator`. Make and year are picked out of the search text automatically.
