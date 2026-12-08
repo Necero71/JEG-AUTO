@@ -12,6 +12,18 @@ Grab `JEG-Price-Check.exe` and double-click it. No install needed.
 - Windows SmartScreen may warn that the app is unsigned. Click **More info → Run anyway**.
 - Settings, the quote sheet and recent lookups are saved to `%APPDATA%\JEG Price Check\state.json`.
 
+## iPhone / Android (web app)
+
+The same app runs as an installable web app from GitHub Pages:
+**https://necero71.github.io/JEG-AUTO/price-check/**
+
+- **iPhone:** open the link in **Safari** → Share button → **Add to Home Screen**. It opens full-screen like a normal app and works offline after the first visit.
+- **Android:** open in Chrome → ⋮ → **Install app**.
+- On phones, **Send to WhatsApp** opens the share sheet so you can send the quote straight to a chat.
+- Data stays on the phone (browser storage). The AI option works here too with your own API key.
+
+After changing `ui/index.html`, run `python3 build-web.py` to regenerate `index.html`, `manifest.webmanifest` and `sw.js`, then rebuild the exe.
+
 ## How it works
 
 1. **Search a part**, e.g. `Hilux 2016 alternator`. Make and year are picked out of the search text automatically.
