@@ -1,0 +1,56 @@
+# JEG Price Check
+
+Windows desktop app that gives **rough second-hand price estimates** for car parts in the South African market (ZAR), styled in JEG Auto's branding.
+
+![Preview](preview.png)
+
+## Download & run
+
+Grab `JEG-Price-Check.exe` and double-click it. No install needed.
+
+- Windows 10/11 (64-bit). Uses the Microsoft Edge WebView2 runtime, which ships with Windows. If it's missing, the app tells you where to get it.
+- Windows SmartScreen may warn that the app is unsigned. Click **More info → Run anyway**.
+- Settings, the quote sheet and recent lookups are saved to `%APPDATA%\JEG Price Check\state.json`.
+
+## How it works
+
+1. **Search a part**, e.g. `Hilux 2016 alternator`. Make and year are picked out of the search text automatically.
+2. Set **make**, **year**, **body type** and **condition**.
+3. The price ticket shows:
+   - **Market range**: typical second-hand price (low to high)
+   - **Trade buy-in**: the most to pay a supplier (default 60% of market middle)
+   - **Suggested sell**: market middle
+4. **Add to quote**, edit qty and price, then **Copy for WhatsApp**.
+
+### Estimate model
+
+`base range × make class × body type × condition × vehicle age × market adjust`
+
+| Factor | Values |
+|---|---|
+| Make class | Budget ×0.8 · Standard ×1.0 · Premium ×1.6 · Performance ×2.3 |
+| Body | Hatch/sedan ×1.0 · SUV ×1.2 · Bakkie ×1.15 · Van/LCV ×1.1 |
+| Condition | Excellent ×1.15 · Good ×1.0 · Fair ×0.78 · Needs work ×0.45 |
+| Vehicle age | ≤3 yrs ×1.35 · 4–6 ×1.15 · 7–10 ×1.0 · 11–15 ×0.85 · 16+ ×0.7 |
+| Market adjust | −40% to +60% (Settings) |
+
+The base price book (~90 parts) lives in the `P` array in `ui/index.html`. Each row is `[name, category, low, high, search aliases]` for a standard car in good used condition, 7–10 years old. These are rough starting figures. Tune them against real JEG sales.
+
+### AI second opinion (optional)
+
+Paste an Anthropic API key in **Settings** to get a second estimate for any lookup. The key is stored only on that PC. Without a key the app runs fully offline.
+
+## Build from source
+
+Needs Go 1.24+. Cross-compiles from Linux, macOS or Windows:
+
+```bash
+go install github.com/tc-hib/go-winres@latest
+go-winres make --in winres/winres.json --arch amd64     # icon + manifest + version info
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w" -o JEG-Price-Check.exe .
+```
+
+Stack: Go + [go-webview2](https://github.com/jchv/go-webview2). The UI is a single HTML file embedded in the exe, with the Sora font and JEG logo inlined.
+
+---
+Built by Mavro Kinetic for JEG Auto.
