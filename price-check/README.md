@@ -22,6 +22,12 @@ Grab `JEG-Price-Check.exe` and double-click it. No install needed.
    - **Suggested sell**: market middle
 4. **Add to quote**, edit qty and price, then **Copy for WhatsApp**.
 
+### Engine codes & fitment
+
+Search an engine code (`1KD`, `2KD`, `1GD`, `2GD`, `1GR`, `2TR`, `1TR`, `2ZR`, `1ZR`, `WL`, `WE`, `P5AT`, `P4AT`, `YD25`, `D4CB`, `4JJ1`, `4JA1`, `N47`, `OM651`, `OM642`, `BUB`, `CAX`, `CBZ`, `Z14XEP`). The app jumps to the right engine and lists every vehicle that takes it. Tap one to fill in make, model, year and body type. Codes work alongside parts too, e.g. `1KD turbo`.
+
+With no code, the **Model** box lists the selected make's models. Unknown codes can be looked up with the AI option. Fitment data lives in the `FIT` object in `ui/index.html`, and the model lists are in `MODELS`.
+
 ### Estimate model
 
 `base range × make class × body type × condition × vehicle age × market adjust`

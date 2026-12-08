@@ -52,7 +52,10 @@ input,textarea,.sel{user-select:text}
 .search{position:relative}
 .search .inp{height:54px;font-size:17px;padding-left:46px;border-width:2px}
 .search svg{position:absolute;left:15px;top:17px;width:20px;height:20px;stroke:var(--y)}
-.sug{position:absolute;left:0;right:0;top:58px;z-index:9;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px #000a}
+.mw{position:relative}
+#msug{max-height:330px;overflow:auto}
+.mhead{font-size:11.5px;color:var(--muted);padding:6px 10px 4px}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:9;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px #000a}
 .sug[hidden]{display:none}
 .sug button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;border-radius:8px;background:none;cursor:pointer;font-size:14px}
 .sug button small{color:var(--muted);font-size:12px;white-space:nowrap}
@@ -73,14 +76,14 @@ input,textarea,.sel{user-select:text}
       <input class="inp" id="q" autocomplete="off" spellcheck="false" placeholder="e.g. Hilux 2016 alternator">
       <div class="sug" id="sug" hidden></div>
     </div>
-    <p class="hint" style="margin-top:8px">Tip: type the make and year too — they fill in below.</p>
+    <p class="hint" style="margin-top:8px">Tip: type the make, year or an engine code (1KD, 2KD, WL…) — they fill in below.</p>
   </div>
   <div class="row2">
     <div><label class="lbl" for="make">Make <span class="cls" id="clsTag">Standard</span></label>
       <input class="inp" id="make" list="makes" placeholder="Toyota"><datalist id="makes"></datalist></div>
     <div><label class="lbl" for="year">Year</label><input class="inp" id="year" inputmode="numeric" maxlength="4" placeholder="2015"></div>
   </div>
-  <div><label class="lbl" for="model">Model (for the quote)</label><input class="inp" id="model" placeholder="Hilux 2.4 GD-6"></div>
+  <div><label class="lbl" for="model">Model</label><div class="mw"><input class="inp" id="model" autocomplete="off" spellcheck="false" placeholder="Pick from the list or type"><div class="sug" id="msug" hidden></div></div></div>
   <div><span class="lbl">Body type</span><div class="seg" id="body"></div></div>
   <div><span class="lbl">Condition of the part</span><div class="seg" id="cond"></div></div>
 </aside>
@@ -118,6 +121,11 @@ input,textarea,.sel{user-select:text}
 .btn.sec:hover{border-color:var(--y);color:var(--y)}
 .btn.wa{background:var(--wa);color:#04140a}
 .btn[disabled]{opacity:.45;cursor:default}
+.fits{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fits>span{font-size:12.5px;color:var(--muted);width:100%;margin-bottom:2px}.fits>span b{color:var(--y)}
+.fit{min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--nav);cursor:pointer;font-size:12.5px;font-weight:600}
+.fit small{color:var(--muted);font-weight:400;margin-left:4px}.fit:hover{border-color:var(--y)}
+.fit.on{background:var(--y);border-color:var(--y);color:var(--k)}.fit.on small{color:#3a3a00}
 .ai{margin-top:16px;padding:13px 15px;border-radius:12px;border:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
 .ai[hidden]{display:none}.ai b{color:var(--text)}
 .empty{padding:40px 0 10px;text-align:center;color:var(--muted)}
@@ -186,11 +194,11 @@ tfoot td.n{color:var(--y);font-size:20px}
 {
 /* ---------- price book: [name, category, low, high, aliases] — standard car, good used condition, 6–10 yrs old, ZAR ---------- */
 const P=[
-["Engine – small petrol (1.0–1.6)","Engines & drivetrain",12000,22000,"motor engine 1.0 1.2 1.3 1.4 1.5 1.6 petrol z14xep"],
-["Engine – petrol (1.8–2.5)","Engines & drivetrain",18000,35000,"motor engine 1.8 2.0 2.2 2.4 2.5 petrol"],
-["Engine – turbo petrol (TSI/TFSI/EcoBoost)","Engines & drivetrain",22000,45000,"motor engine turbo tsi tfsi ecoboost gti"],
-["Engine – diesel (1.5–2.5)","Engines & drivetrain",25000,50000,"motor engine diesel tdi crdi dci gd-6 d4d 2.4"],
-["Engine – diesel bakkie (2.7–3.2)","Engines & drivetrain",45000,75000,"motor engine diesel 1kd 3.0 d4d 2.8 gd6 3.2 tdci ranger hilux d-4d"],
+["Engine – small petrol (1.0–1.6)","Engines & drivetrain",12000,22000,"motor engine 1.0 1.2 1.3 1.4 1.5 1.6 petrol z14xep 1zr"],
+["Engine – petrol (1.8–2.5)","Engines & drivetrain",18000,35000,"motor engine 1.8 2.0 2.2 2.4 2.5 2.7 petrol 2tr 1tr 2zr"],
+["Engine – turbo petrol (TSI/TFSI/EcoBoost)","Engines & drivetrain",22000,45000,"motor engine turbo tsi tfsi ecoboost gti cax cbz"],
+["Engine – diesel (1.5–2.5)","Engines & drivetrain",25000,50000,"motor engine diesel tdi crdi dci gd-6 d4d 2.4 2kd 2gd wl p4at yd25 d4cb 4ja1 n47 om651"],
+["Engine – diesel bakkie (2.7–3.2)","Engines & drivetrain",45000,75000,"motor engine diesel 1kd 3.0 d4d 2.8 gd6 3.2 tdci ranger hilux d-4d 1gd we p5at 4jj1 om642"],
 ["Engine – V6 / V8 petrol","Engines & drivetrain",40000,80000,"motor engine v6 v8 1gr 4.0 vr6 bub"],
 ["Cylinder head","Engines & drivetrain",3500,8000,"head top"],
 ["Turbocharger","Engines & drivetrain",4000,9000,"turbo"],
@@ -394,6 +402,66 @@ const CLASS={budget:["Budget",.8],standard:["Standard",1],premium:["Premium",1.6
 const BODY=[["Hatch / sedan",1],["SUV",1.2],["Bakkie",1.15],["Van / LCV",1.1]];
 const COND=[["Excellent",1.15],["Good",1],["Fair",.78],["Needs work",.45]];
 const NOW=new Date().getFullYear();
+/* fitment: code -> [description, price-book part, [[make, model, years, body 0 hatch/sedan 1 SUV 2 bakkie 3 van]]] */
+const DE1="Engine – diesel (1.5–2.5)",DEB="Engine – diesel bakkie (2.7–3.2)",PE2="Engine – petrol (1.8–2.5)",PE1="Engine – small petrol (1.0–1.6)",V6="Engine – V6 / V8 petrol",TP="Engine – turbo petrol (TSI/TFSI/EcoBoost)";
+const FIT={
+"1KD":["Toyota 3.0 D-4D diesel",DEB,[["Toyota","Hilux 3.0 D-4D","2005–2016",2],["Toyota","Fortuner 3.0 D-4D","2005–2016",1],["Toyota","Land Cruiser Prado 3.0 D-4D","2003–2015",1]]],
+"2KD":["Toyota 2.5 D-4D diesel",DE1,[["Toyota","Hilux 2.5 D-4D","2005–2016",2],["Toyota","Fortuner 2.5 D-4D","2012–2016",1],["Toyota","Quantum / Hiace 2.5 D-4D","2005–2019",3]]],
+"1GD":["Toyota 2.8 GD-6 diesel",DEB,[["Toyota","Hilux 2.8 GD-6","2016–on",2],["Toyota","Fortuner 2.8 GD-6","2016–on",1],["Toyota","Land Cruiser Prado 2.8 GD-6","2016–on",1],["Toyota","Quantum / Hiace 2.8 GD-6","2019–on",3]]],
+"2GD":["Toyota 2.4 GD-6 diesel",DE1,[["Toyota","Hilux 2.4 GD-6","2016–on",2],["Toyota","Fortuner 2.4 GD-6","2016–on",1]]],
+"1GR":["Toyota 4.0 V6 petrol",V6,[["Toyota","Hilux 4.0 V6","2005–2016",2],["Toyota","Fortuner 4.0 V6","2005–2022",1],["Toyota","Land Cruiser Prado 4.0 V6","2003–on",1],["Toyota","Land Cruiser 70 4.0 V6","2007–on",2],["Toyota","FJ Cruiser 4.0 V6","2011–2016",1]]],
+"2TR":["Toyota 2.7 VVTi petrol",PE2,[["Toyota","Hilux 2.7 VVTi","2005–on",2],["Toyota","Fortuner 2.7 VVTi","2005–on",1],["Toyota","Quantum / Hiace 2.7 VVTi","2005–on",3],["Toyota","Land Cruiser Prado 2.7","2003–2015",1]]],
+"1TR":["Toyota 2.0 VVTi petrol",PE2,[["Toyota","Hilux 2.0 VVTi","2005–on",2]]],
+"2ZR":["Toyota 1.8 Dual VVTi petrol",PE2,[["Toyota","Corolla 1.8","2007–2019",0],["Toyota","Corolla Quest 1.8","2014–2020",0]]],
+"1ZR":["Toyota 1.6 Dual VVTi petrol",PE1,[["Toyota","Corolla 1.6","2007–2019",0],["Toyota","Corolla Quest 1.6","2014–2020",0],["Toyota","Auris 1.6","2007–2012",0]]],
+"WL":["Mazda / Ford 2.5 diesel",DE1,[["Mazda","Drifter / B2500 2.5D","1999–2006",2],["Ford","Ranger 2.5 diesel","1999–2011",2],["Mazda","BT-50 2.5 CRDi","2007–2011",2]]],
+"WE":["Mazda / Ford 3.0 diesel",DEB,[["Ford","Ranger 3.0 TDCi","2007–2011",2],["Mazda","BT-50 3.0 CRDi","2007–2011",2],["Ford","Everest 3.0 TDCi","2009–2015",1]]],
+"P5AT":["Ford 3.2 Duratorq TDCi",DEB,[["Ford","Ranger 3.2 TDCi","2011–2022",2],["Ford","Everest 3.2 TDCi","2015–2022",1],["Mazda","BT-50 3.2","2012–2020",2]]],
+"P4AT":["Ford 2.2 Duratorq TDCi",DE1,[["Ford","Ranger 2.2 TDCi","2011–2022",2],["Mazda","BT-50 2.2","2012–2020",2]]],
+"YD25":["Nissan 2.5 dCi diesel",DE1,[["Nissan","Navara 2.5 dCi","2006–2015",2],["Nissan","NP300 Hardbody 2.5 dCi","2008–2021",2],["Nissan","Pathfinder 2.5 dCi","2005–2014",1]]],
+"D4CB":["Hyundai / Kia 2.5 CRDi",DE1,[["Hyundai","H-1 / Starex 2.5 CRDi","2008–2021",3],["Kia","Sorento 2.5 CRDi","2002–2009",1]]],
+"4JJ1":["Isuzu 3.0 D-Teq diesel",DEB,[["Isuzu","KB 300 D-Teq","2007–2013",2],["Isuzu","D-Max / KB 300","2013–2022",2],["Isuzu","MU-X 3.0","2017–on",1]]],
+"4JA1":["Isuzu 2.5 diesel",DE1,[["Isuzu","KB 250 D","1997–2013",2]]],
+"N47":["BMW 2.0 diesel",DE1,[["BMW","120d (E87)","2007–2013",0],["BMW","320d (E90)","2007–2012",0],["BMW","520d (F10)","2010–2014",0],["BMW","X1 sDrive20d","2009–2015",1],["BMW","X3 xDrive20d","2010–2014",1]]],
+"OM651":["Mercedes 2.1 CDI diesel",DE1,[["Mercedes Benz","C 220 / C 250 CDI","2009–2015",0],["Mercedes Benz","E 220 / E 250 CDI","2009–2016",0],["Mercedes Benz","Sprinter 2.1 CDI","2009–2018",3],["Mercedes Benz","Vito / Viano 2.1 CDI","2010–2019",3]]],
+"OM642":["Mercedes 3.0 V6 CDI diesel",DEB,[["Mercedes Benz","ML 350 CDI","2009–2015",1],["Mercedes Benz","E 350 CDI","2009–2016",0],["Mercedes Benz","Sprinter 3.0 CDI","2006–2018",3]]],
+"BUB":["VW 3.2 VR6 petrol",V6,[["VW","Golf 5 R32","2005–2009",0],["Audi","A3 3.2 quattro","2004–2009",0],["Audi","TT 3.2","2006–2010",0]]],
+"CAX":["VW 1.4 TSI petrol",TP,[["VW","Golf 6 1.4 TSI","2009–2013",0],["VW","Jetta 6 1.4 TSI","2011–2015",0],["VW","Tiguan 1.4 TSI","2011–2016",1],["Audi","A3 1.4 TFSI","2008–2013",0]]],
+"CBZ":["VW 1.2 TSI petrol",TP,[["VW","Polo 6R 1.2 TSI","2010–2014",0],["VW","Golf 6 1.2 TSI","2010–2013",0]]],
+"Z14XEP":["Opel 1.4 petrol",PE1,[["Opel","Corsa C / D 1.4","2004–2014",0],["Opel","Astra H 1.4","2004–2010",0],["Opel","Meriva 1.4","2003–2010",1]]]
+};
+/* model catalogue per make — :s SUV, :k bakkie, :v van (default hatch/sedan) */
+const MODELS=Object.fromEntries(Object.entries({
+toyota:"Hilux:k,Fortuner:s,Corolla,Corolla Cross:s,Corolla Quest,Yaris,Etios,Starlet,Urban Cruiser:s,RAV4:s,Land Cruiser Prado:s,Land Cruiser 70:k,Land Cruiser 200/300:s,Quantum / Hiace:v,Avanza:v,Rumion:v,Agya,Auris",
+vw:"Polo,Polo Vivo,Golf,Jetta,Passat,Up!,Tiguan:s,T-Cross:s,T-Roc:s,Touareg:s,Amarok:k,Caddy:v,Transporter:v",
+ford:"Ranger:k,Everest:s,EcoSport:s,Fiesta,Figo,Focus,Kuga:s,Territory:s,Bantam:k,Transit:v,Tourneo:v",
+nissan:"NP200:k,NP300 Hardbody:k,Navara:k,Almera,Micra,Tiida,Livina,Qashqai:s,X-Trail:s,Magnite:s,Juke:s,Pathfinder:s,Patrol:s,NV200:v",
+hyundai:"i10,Grand i10,i20,Accent,Elantra,Venue:s,Creta:s,Tucson:s,Santa Fe:s,H100:k,H-1 / Staria:v",
+kia:"Picanto,Rio,Pegas,Cerato,Sonet:s,Seltos:s,Sportage:s,Sorento:s,K2700:k",
+mazda:"Mazda2,Mazda3,CX-3:s,CX-30:s,CX-5:s,BT-50:k,Drifter:k",
+honda:"Brio,Amaze,Jazz,Fit,Ballade,Civic,HR-V:s,BR-V:s,CR-V:s",
+isuzu:"D-Max:k,KB:k,MU-X:s",
+opel:"Corsa,Astra,Meriva:s,Mokka:s,Crossland:s,Corsa Utility:k",
+chevrolet:"Spark,Aveo,Sonic,Cruze,Utility:k,Captiva:s,Trailblazer:s",
+renault:"Kwid,Sandero,Clio,Triber,Duster:s,Kiger:s,Captur:s",
+suzuki:"Swift,Dzire,Baleno,Celerio,Ignis,Ertiga:v,Fronx:s,Vitara Brezza:s,Grand Vitara:s,Jimny:s,Super Carry:k",
+bmw:"1 Series,2 Series,3 Series,4 Series,5 Series,X1:s,X3:s,X5:s",
+"mercedes benz":"A-Class,C-Class,E-Class,GLA:s,GLC:s,ML / GLE:s,Vito:v,Sprinter:v,X-Class:k",
+audi:"A1,A3,A4,A5,A6,Q2:s,Q3:s,Q5:s,Q7:s,TT",
+mitsubishi:"Triton:k,Pajero:s,Pajero Sport:s,ASX:s,Outlander:s,Xpander:v",
+haval:"Jolion:s,H6:s,H2:s",gwm:"P-Series:k,Steed:k",datsun:"Go,Go+",chery:"Tiggo 4 Pro:s,Tiggo 7 Pro:s,Tiggo 8 Pro:s",
+mahindra:"Pik Up:k,Scorpio:s,XUV300:s,XUV700:s",subaru:"Impreza,Forester:s,Outback:s",peugeot:"208,2008:s,3008:s",
+"land rover":"Defender:s,Discovery:s,Range Rover Evoque:s,Range Rover Sport:s",jeep:"Wrangler:s,Grand Cherokee:s,Renegade:s",
+mini:"Cooper,Countryman:s",volvo:"XC40:s,XC60:s,XC90:s",porsche:"911,Cayenne:s,Macan:s"
+}).map(([k,v])=>[k,v.split(",").map(m=>{const [n,b]=m.split(":");return[n,{s:1,k:2,v:3}[b]||0]})]));
+const MK_ALIAS={volkswagen:"vw",mercedes:"mercedes benz","mercedes-benz":"mercedes benz","range rover":"land rover"};
+const mkKey=m=>{m=(m||"").trim().toLowerCase();return MK_ALIAS[m]||m};
+function findCode(q){for(const raw of q.split(/[\s,\/]+/)){const t=raw.toUpperCase().replace(/[^A-Z0-9]/g,"");if(!t)continue;
+  for(const c in FIT){if(c.length<=2&&raw.replace(/[^A-Za-z]/g,"")!==raw.replace(/[^A-Za-z]/g,"").toUpperCase())continue;
+    if(t===c||(t.startsWith(c)&&t.length<=c.length+4&&/^[A-Z]+[0-9]*$/.test(t.slice(c.length))))return c}}return null}
+function unkCode(q){for(const raw of q.split(/\s+/)){const t=raw.replace(/[^A-Za-z0-9-]/g,"");
+  if(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9-]{3,12}$/.test(t)&&!/^(19|20)\d\d$/.test(t)&&!/^[hd]\d{1,2}[a-z]?$/i.test(t)&&!/^\d+x\d+$/i.test(t)&&!/^(gd-?6|d-?4d|v6|v8|r32|6r|mk\d|e\d\d|f\d\d)$/i.test(t))return t.toUpperCase()}return null}
+
 const $=id=>document.getElementById(id);
 const fmt=n=>"R "+Math.round(n).toLocaleString("en-ZA").replace(/,/g," ");
 const rnd=n=>n<200?Math.max(10,Math.round(n/10)*10):n<2000?Math.round(n/50)*50:n<10000?Math.round(n/100)*100:Math.round(n/500)*500;
@@ -443,13 +511,40 @@ function render(){
    <div class="tile y"><span>Suggested sell</span><strong>${fmt(r.mid)}</strong></div></div>
   <div class="chips"><span class="chip">Class <b>${CLASS[r.cl][0]} ×${CLASS[r.cl][1]}</b></span><span class="chip">Body <b>${BODY[cur.body][0]} ×${BODY[cur.body][1]}</b></span>
    <span class="chip">Condition <b>×${COND[cur.cond][1]}</b></span>${r.ageL?`<span class="chip">Age <b>${r.ageL} ×${r.af}</b></span>`:""}${S.adj?`<span class="chip">Market <b>${S.adj>0?"+":""}${S.adj}%</b></span>`:""}</div>
+  ${fitsHTML()}
   <div class="acts"><button class="btn" id="btnAdd">Add to quote</button><button class="btn sec" id="btnCopyOne">Copy price</button>
    <button class="btn sec" id="btnAI" ${S.key?"":"disabled title='Add an API key in Settings'"}>AI second opinion</button></div>
   <div class="ai" id="aiBox" ${aiTxt?"":"hidden"}>${aiTxt}</div>`;
   $("btnAdd").onclick=()=>{S.quote.push({name:r.p[0],veh:vehStr(),cond:COND[cur.cond][0],qty:1,price:r.mid});save();renderQ();toast("Added to quote")};
   $("btnCopyOne").onclick=()=>copy(`${r.p[0]} – ${vehStr()} (${COND[cur.cond][0]}): ${fmt(r.lo)} – ${fmt(r.hi)}`);
   $("btnAI").onclick=askAI;
+  T.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>applyFit(fits()[+b.dataset.f]));
+  const af=$("btnAIFit");if(af)af.onclick=()=>aiFit(cur.unk,af);
 }
+function fits(){return cur.code?FIT[cur.code][2]:cur.aiFit}
+function fitsHTML(){const f=fits(),m=$("model").value.trim().toLowerCase();
+  if(!f){if(!cur.unk)return"";return S.key?`<div class="fits"><span>“${esc(cur.unk)}” isn't in the fitment list yet.</span><button class="fit" id="btnAIFit">Ask AI which vehicles take ${esc(cur.unk)}</button></div>`
+    :`<div class="fits"><span>“${esc(cur.unk)}” isn't in the fitment list yet — add an API key in Settings to look it up with AI.</span></div>`}
+  return `<div class="fits"><span>${cur.code?`Vehicles that take the <b>${cur.code}</b> (${esc(FIT[cur.code][0])}) — tap to fill in:`:`AI-suggested vehicles for <b>${esc(cur.aiCode)}</b> — double-check fitment:`}</span>${f.map((x,i)=>`<button class="fit${m&&x[1].toLowerCase()===m?" on":""}" data-f="${i}">${esc(x[0]+" "+x[1])}<small>${esc(x[2])}</small></button>`).join("")}</div>`}
+function applyFit(f){if(!f)return;$("make").value=f[0];$("model").value=f[1];cur.body=+f[3]||0;
+  const ys=String(f[2]||"").match(/\d{4}/g)||[],y=+$("year").value,a=+ys[0]||0,b=+ys[1]||NOW;if(a&&(!y||y<a||y>b))$("year").value=Math.round((a+b)/2);
+  aiTxt="";$("msug").hidden=true;render()}
+let mItems=[];
+function showModels(filter){const s=$("msug"),t=filter?$("model").value.trim().toLowerCase():"",f=fits();let head;
+  if(f){head=cur.code?`Vehicles that take the ${cur.code}`:`AI-suggested for ${cur.aiCode} — double-check`;mItems=f.map(x=>({lab:x[0]+" "+x[1],sub:x[2],fit:x}))}
+  else{const k=mkKey($("make").value),mk=MODELS[k];
+    if(!mk){mItems=[];s.innerHTML=`<div class="mhead">Pick a make first — or search an engine code like 1KD to see every vehicle that takes it.</div>`;s.hidden=false;return}
+    const mn=$("make").value.trim();head=`${mn} models`;mItems=mk.map(x=>({lab:x[0],sub:BODY[x[1]][0],fit:[mn,x[0],"",x[1]]}))}
+  const items=mItems.filter(x=>!t||x.lab.toLowerCase().includes(t));mItems=items;
+  if(!items.length){s.hidden=true;return}
+  s.innerHTML=`<div class="mhead">${esc(head)}</div>`+items.map((x,i)=>`<button data-m="${i}"><span>${esc(x.lab)}</span><small>${esc(x.sub)}</small></button>`).join("");s.hidden=false}
+async function aiFit(code,btn){if(!window.aiEstimate)return toast("Only available in the desktop app");btn.disabled=true;btn.textContent="Looking up "+code+"…";
+  const prompt=`You are an auto parts fitment expert for the South African market. Which vehicles sold in South Africa use the engine or part code "${code}"${cur.part!=null?` (the part being priced is: ${P[cur.part][0]})`:""}?
+Reply with ONLY a JSON array (max 15 items) like [{"make":"Toyota","model":"Hilux 3.0 D-4D","years":"2005–2016","body":"bakkie"}]. body is one of hatch, suv, bakkie, van. If you don't recognise the code, reply [].`;
+  try{const t=await window.aiEstimate(S.key,"",prompt),j=JSON.parse(t.slice(t.indexOf("["),t.lastIndexOf("]")+1)),bm={hatch:0,sedan:0,suv:1,bakkie:2,van:3};
+    cur.aiFit=j.map(x=>[String(x.make||""),String(x.model||""),String(x.years||""),bm[String(x.body||"").toLowerCase()]??0]);cur.aiCode=code;
+    if(!cur.aiFit.length){cur.aiFit=null;toast(`AI didn't recognise ${code}`)}render()}
+  catch(e){toast("AI lookup failed: "+(e&&e.message||e));render()}}
 function renderQ(){
   const b=$("qBody");
   if(!S.quote.length){b.innerHTML=`<tr><td colspan="5" style="color:var(--muted)">No parts on the quote yet — hit “Add to quote” on a price.</td></tr>`;$("qFoot").innerHTML="";return}
@@ -463,14 +558,18 @@ function renderQ(){
 function renderRecent(){$("recent").innerHTML=S.recent.length?S.recent.map((r,i)=>`<button data-r="${i}">${esc(r.label)}</button>`).join(""):`<span class="note">Nothing yet.</span>`}
 
 function pick(i){
+  const qv=$("q").value;cur.code=findCode(qv);cur.unk=cur.code?null:unkCode(qv);if(!cur.unk||cur.unk!==cur.aiCode)cur.aiFit=null;
+  if(cur.code&&!$("make").value)$("make").value=FIT[cur.code][2][0][0];
   cur.part=i;aiTxt="";$("q").value=P[i][0];$("sug").hidden=true;
-  const label=P[i][0]+($("make").value?" · "+$("make").value:"");
-  S.recent=[{label,i,make:$("make").value,year:$("year").value,model:$("model").value},...S.recent.filter(r=>r.label!==label)].slice(0,10);
+  const label=(cur.code?cur.code+" · ":"")+P[i][0]+($("make").value?" · "+$("make").value:"");
+  S.recent=[{label,i,code:cur.code||cur.unk||"",make:$("make").value,year:$("year").value,model:$("model").value},...S.recent.filter(r=>r.label!==label)].slice(0,10);
   save();render();renderRecent();
 }
 function showSug(){
-  const q=$("q").value;sniff(q);const res=search(q);hi=0;const s=$("sug");
-  if(!res.length){s.hidden=!q.trim();s.innerHTML=`<button disabled style="cursor:default"><span>No match in the price book</span><small>try a simpler name</small></button>`;return}
+  const q=$("q").value;sniff(q);const c=findCode(q);let res=search(q);hi=0;const s=$("sug");
+  if(c){const pi=P.findIndex(p=>p[0]===FIT[c][1]);res=res.filter(i=>i!==pi);
+    s.innerHTML=`<button data-p="${pi}" class="on"><span><b>${c}</b> · ${esc(FIT[c][0])} engine</span><small>fits ${FIT[c][2].length} models</small></button>`+res.slice(0,6).map(i=>`<button data-p="${i}"><span>${esc(P[i][0])}</span><small>${esc(P[i][1])}</small></button>`).join("");s.hidden=false;return}
+  if(!res.length){s.hidden=!q.trim();const u=unkCode(q);s.innerHTML=u?`<button disabled style="cursor:default"><span>“${esc(u)}” isn't a code I know yet — add the part, e.g. “${esc(u)} alternator”</span></button>`:`<button disabled style="cursor:default"><span>No match in the price book</span><small>try a simpler name</small></button>`;return}
   s.innerHTML=res.map((i,k)=>`<button data-p="${i}" class="${k?"":"on"}"><span>${esc(P[i][0])}</span><small>${esc(P[i][1])}</small></button>`).join("");s.hidden=false;
 }
 async function askAI(){
@@ -497,8 +596,11 @@ $("q").onkeydown=e=>{const bs=[...$("sug").querySelectorAll("button[data-p]")];i
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();hi=(hi+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length;bs.forEach((b,k)=>b.classList.toggle("on",k===hi))}
   else if(e.key==="Enter"){pick(+bs[hi].dataset.p)}else if(e.key==="Escape")$("sug").hidden=true};
 $("sug").onmousedown=e=>{const b=e.target.closest("button[data-p]");if(b){e.preventDefault();pick(+b.dataset.p)}};
-document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("sug").hidden=true});
-["make","year","model"].forEach(id=>$(id).oninput=()=>{aiTxt="";render()});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("sug").hidden=true;if(!e.target.closest(".mw"))$("msug").hidden=true});
+["make","year"].forEach(id=>$(id).oninput=()=>{aiTxt="";render()});
+$("model").oninput=()=>{aiTxt="";render();showModels(true)};$("model").onfocus=()=>showModels(false);
+$("model").onkeydown=e=>{if(e.key==="Escape")$("msug").hidden=true;if(e.key==="Enter")$("msug").hidden=true};
+$("msug").onmousedown=e=>{const b=e.target.closest("[data-m]");if(b){e.preventDefault();applyFit(mItems[+b.dataset.m].fit)}};
 $("qBody").oninput=e=>{const d=e.target.dataset;if(d.k){S.quote[+d.i][d.k]=Math.max(d.k==="qty"?1:0,+e.target.value||0);save();
   const tot=S.quote.reduce((a,q)=>a+q.qty*q.price,0);e.target.closest("tr").cells[3].textContent=fmt(S.quote[+d.i].qty*S.quote[+d.i].price);$("qFoot").rows[0].cells[1].textContent=fmt(tot)}};
 $("qBody").onclick=e=>{const d=e.target.closest("[data-del]");if(d){S.quote.splice(+d.dataset.del,1);save();renderQ()}};
@@ -506,7 +608,7 @@ $("btnClear").onclick=()=>{S.quote=[];save();renderQ()};
 $("btnCopyQuote").onclick=()=>{if(!S.quote.length)return toast("Quote is empty");
   const tot=S.quote.reduce((a,q)=>a+q.qty*q.price,0);
   copy(`*Used parts quote*\n\n${S.quote.map(q=>`• ${q.qty>1?q.qty+"× ":""}${q.name} – ${q.veh} (${q.cond}): ${fmt(q.qty*q.price)}`).join("\n")}\n\n*Total: ${fmt(tot)}*\n${S.foot}`)};
-$("recent").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=S.recent[+b.dataset.r];$("make").value=r.make||"";$("year").value=r.year||"";$("model").value=r.model||"";pick(r.i)};
+$("recent").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=S.recent[+b.dataset.r];$("q").value=r.code||"";$("make").value=r.make||"";$("year").value=r.year||"";$("model").value=r.model||"";pick(r.i)};
 const set=()=>{$("oAdj").textContent=(S.adj>0?"+":"")+S.adj+"%";$("oBuy").textContent=S.buy+"%"};
 $("btnSettings").onclick=()=>{$("sAdj").value=S.adj;$("sBuy").value=S.buy;$("sFoot").value=S.foot;$("sKey").value=S.key;set();$("modal").hidden=false};
 $("sAdj").oninput=e=>{S.adj=+e.target.value;set();render()};$("sBuy").oninput=e=>{S.buy=+e.target.value;set();render()};
