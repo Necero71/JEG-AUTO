@@ -30,7 +30,7 @@ input,textarea,.sel{user-select:text}
 .top{display:flex;align-items:center;gap:18px;padding:12px 24px;background:var(--nav);border-bottom:1px solid var(--line-soft)}
 .top img{height:40px}
 .top h1{margin:0;font-size:17px;font-weight:800;line-height:1.1}
-.top h1 span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+.top h1>span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
 .top .sp{flex:1}
 .ghost{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;font-weight:600}
 .ghost:hover{border-color:var(--y);color:var(--y)}
@@ -38,7 +38,7 @@ input,textarea,.sel{user-select:text}
 </style>
 <header class="top">
   <img src="{{LOGO}}" alt="JEG Auto">
-  <h1>Used Parts Price Check<span>Rough second-hand estimates · South African market (ZAR)</span></h1>
+  <h1>Used Parts Price Check<span>Rough second-hand estimates · <span id="pn"></span>+ parts · South African market (ZAR)</span></h1>
   <div class="sp"></div>
   <button class="ghost" id="btnSettings">Settings</button>
 </header>
@@ -272,7 +272,122 @@ const P=[
 ["Steering wheel","Interior",500,1500,"steering wheel"],
 ["Door card / panel","Interior",300,700,"door card trim"],
 ["Centre console","Interior",400,1200,"console"],
-["Seatbelt","Interior",300,700,"belt"]
+["Seatbelt","Interior",300,700,"belt"],
+["Headlight globe / bulb (H4, H7, H1)","Lights",60,180,"globe bulb lamp h4 h7 h1 h11 h3 headlight globe"],
+["Xenon / HID globe (D1S, D2S, D3S)","Lights",250,700,"xenon globe hid bulb d1s d2s d3s d4s"],
+["LED headlight bulb","Lights",150,450,"led globe bulb conversion"],
+["Brake / tail light globe","Lights",20,60,"globe bulb brake stop tail 21w"],
+["Indicator globe","Lights",15,50,"indicator bulb globe amber"],
+["Xenon ballast / igniter","Lights",500,1500,"ballast igniter xenon control unit"],
+["Headlight levelling motor","Lights",250,600,"levelling motor leveling adjuster"],
+["Headlight lens / cover","Lights",200,600,"headlight lens cover glass"],
+["Daytime running light (DRL)","Lights",300,900,"drl daytime running"],
+["Front indicator lamp","Lights",200,500,"indicator corner lamp"],
+["Side repeater indicator","Lights",100,300,"side repeater indicator fender light"],
+["Number plate light","Lights",80,200,"number plate licence plate light"],
+["Interior / dome light","Lights",100,300,"dome light interior light map light"],
+["Third brake light","Lights",150,400,"third brake light high stop"],
+["Fuse box","Electrical",400,1200,"fuse box fusebox"],
+["Relay","Electrical",50,150,"relay"],
+["Indicator / wiper stalk","Electrical",300,800,"stalk combination switch indicator wiper switch"],
+["Clock spring (airbag spiral)","Electrical",400,1000,"clockspring spiral cable squib"],
+["Window switch","Electrical",150,450,"window switch master switch"],
+["Mirror switch","Electrical",100,300,"mirror switch"],
+["Headlight switch","Electrical",150,400,"light switch headlight switch"],
+["Hazard switch","Electrical",80,250,"hazard switch"],
+["Ignition coil","Electrical",200,600,"coil pack ignition coil"],
+["Glow plug (each)","Electrical",80,200,"glow plug"],
+["Crank position sensor","Electrical",200,500,"crank sensor crankshaft ckp"],
+["Cam position sensor","Electrical",200,500,"cam sensor camshaft cmp"],
+["ABS / wheel speed sensor","Electrical",200,500,"abs sensor wheel speed sensor"],
+["Coolant temperature sensor","Electrical",100,300,"temp sensor coolant sensor"],
+["MAP / boost sensor","Electrical",250,600,"map sensor boost sensor pressure sensor"],
+["Knock sensor","Electrical",150,400,"knock sensor"],
+["Parking sensor (each)","Electrical",150,400,"parking sensor pdc"],
+["Accelerator pedal","Electrical",400,1000,"throttle pedal accelerator pedal"],
+["Wiring harness – engine","Electrical",1500,4000,"wiring harness loom engine"],
+["Wiring harness – body / dash","Electrical",1000,3000,"wiring harness loom body dash"],
+["Horn","Electrical",80,200,"horn hooter"],
+["Speaker (each)","Electrical",80,300,"speaker tweeter"],
+["Key / remote fob (unprogrammed)","Electrical",300,900,"key fob remote smart key"],
+["Immobiliser module","Electrical",500,1500,"immobiliser immobilizer"],
+["Battery (used)","Electrical",300,700,"battery"],
+["Heater / aircon control panel","Electrical",300,900,"climate control aircon controls heater controls"],
+["EGR valve","Engines & drivetrain",500,1500,"egr valve"],
+["VVT solenoid","Engines & drivetrain",200,600,"vvt solenoid vanos oil control valve"],
+["Oil pump","Engines & drivetrain",400,1000,"oil pump"],
+["Oil cooler","Engines & drivetrain",300,800,"oil cooler"],
+["Sump / oil pan","Engines & drivetrain",300,900,"sump oil pan"],
+["Valve / rocker cover","Engines & drivetrain",300,900,"valve cover rocker cover tappet cover"],
+["Timing cover","Engines & drivetrain",300,800,"timing cover"],
+["Flywheel","Engines & drivetrain",600,1500,"flywheel"],
+["Dual-mass flywheel","Engines & drivetrain",1500,3500,"dmf dual mass flywheel"],
+["Crank pulley","Engines & drivetrain",200,600,"crank pulley harmonic balancer"],
+["Belt tensioner","Engines & drivetrain",200,500,"tensioner idler pulley"],
+["Engine mount","Engines & drivetrain",200,600,"engine mount mounting"],
+["Gearbox mount","Engines & drivetrain",150,450,"gearbox mount transmission mount"],
+["Gear lever / shifter","Engines & drivetrain",300,900,"gear lever shifter linkage"],
+["Gear selector cables","Engines & drivetrain",200,600,"gear cables selector cable"],
+["Clutch master / slave cylinder","Engines & drivetrain",200,600,"clutch master slave cylinder"],
+["Vacuum pump","Engines & drivetrain",400,1000,"vacuum pump"],
+["Diesel injection pump","Fuel & exhaust",3000,9000,"diesel pump injection pump high pressure pump hp pump"],
+["Common rail","Fuel & exhaust",800,2000,"common rail fuel rail"],
+["Fuel tank","Fuel & exhaust",800,2000,"fuel tank petrol tank"],
+["Fuel cap / flap","Fuel & exhaust",80,250,"fuel cap fuel flap petrol flap"],
+["Air filter box","Fuel & exhaust",250,700,"airbox air filter box air cleaner"],
+["Exhaust pipe section","Fuel & exhaust",200,600,"exhaust pipe"],
+["Exhaust flex pipe","Fuel & exhaust",200,500,"flex pipe"],
+["Thermostat housing","Cooling & AC",150,400,"thermostat housing"],
+["Coolant expansion tank","Cooling & AC",150,400,"expansion tank coolant tank reservoir"],
+["Heater core","Cooling & AC",400,900,"heater core heater matrix"],
+["Aircon evaporator","Cooling & AC",500,1200,"evaporator"],
+["Aircon pipes","Cooling & AC",200,600,"aircon pipe ac hose"],
+["Radiator hose","Cooling & AC",80,200,"radiator hose pipe"],
+["Washer bottle & pump","Cooling & AC",150,400,"washer bottle washer pump windscreen washer"],
+["Brake booster & master cylinder","Brakes",600,1500,"brake booster master cylinder servo"],
+["Brake drum","Brakes",150,400,"drum"],
+["Handbrake lever","Brakes",200,500,"handbrake hand brake"],
+["Tie rod end","Steering & suspension",100,300,"tie rod track rod"],
+["Stabiliser link","Steering & suspension",80,200,"stabiliser link sway bar link drop link"],
+["Sway bar","Steering & suspension",300,800,"sway bar anti roll bar stabiliser bar"],
+["Torsion bar","Steering & suspension",400,1000,"torsion bar"],
+["Rear wheel hub / bearing","Steering & suspension",300,800,"wheel bearing hub"],
+["Strut mount","Steering & suspension",100,300,"strut mount top mount"],
+["Subframe","Steering & suspension",1000,2500,"subframe cradle crossmember"],
+["Door handle – outside","Body panels",150,450,"door handle outer"],
+["Door handle – inside","Interior",80,250,"inner door handle"],
+["Door lock / latch","Body panels",250,650,"door lock latch mechanism"],
+["Door hinge","Body panels",150,400,"hinge"],
+["Bonnet catch / latch","Body panels",150,400,"bonnet catch latch release"],
+["Bumper bracket","Body panels",80,250,"bumper bracket clip"],
+["Bumper reinforcement","Body panels",400,1000,"crash bar bumper beam reinforcement"],
+["Wheel arch liner","Body panels",150,400,"arch liner fender liner splash guard"],
+["Mudflap","Body panels",50,150,"mudflap mud flap"],
+["Badge / emblem","Body panels",50,200,"badge emblem logo"],
+["Wiper arm","Body panels",100,300,"wiper arm"],
+["Spoiler","Body panels",400,1500,"spoiler wing"],
+["Roof rails","Body panels",600,1800,"roof rails roof racks"],
+["Tow bar","Body panels",800,2000,"tow bar towbar tow hitch"],
+["Nudge bar / bull bar","Body panels",1200,3500,"nudge bar bull bar"],
+["Side steps","Body panels",1000,2500,"side steps running boards"],
+["Sunroof glass","Glass & mirrors",800,2000,"sunroof"],
+["Quarter glass","Glass & mirrors",200,600,"quarter glass quarter window"],
+["Mirror glass","Glass & mirrors",80,250,"mirror glass"],
+["Mirror cover","Glass & mirrors",100,300,"mirror cover cap"],
+["Rear-view mirror","Interior",150,450,"rear view mirror inside mirror"],
+["Front seat (single)","Interior",800,2200,"seat driver seat passenger seat"],
+["Sun visor","Interior",80,250,"sun visor"],
+["Glove box","Interior",200,600,"glovebox cubby"],
+["Armrest","Interior",150,500,"armrest"],
+["Parcel shelf","Interior",150,450,"parcel shelf"],
+["Headlining","Interior",300,800,"headlining roof lining"],
+["Carpet","Interior",400,1000,"carpet"],
+["Floor mats (set)","Interior",150,500,"floor mats"],
+["Pedal box","Interior",300,800,"pedals pedal box"],
+["Tyre (used, each)","Wheels",300,900,"tyre tire"],
+["Spare wheel (complete)","Wheels",500,1200,"spare wheel spare tyre"],
+["Hub cap / wheel cover","Wheels",50,200,"hubcap wheel cover"],
+["Jack & wheel spanner","Wheels",150,400,"jack spanner tools"]
 ];
 const MAKES={budget:"Suzuki Renault Datsun Chery Proton Tata Mahindra Fiat Kia-Picanto",standard:"Toyota VW Volkswagen Ford Hyundai Kia Mazda Honda Nissan Opel Chevrolet Isuzu Peugeot Citroen Haval GWM Mitsubishi Subaru Skoda",premium:"BMW Mercedes-Benz Mercedes Audi Volvo Lexus Jaguar Land-Rover Range-Rover Mini Jeep Alfa-Romeo",performance:"Porsche Maserati"};
 const CLASS={budget:["Budget",.8],standard:["Standard",1],premium:["Premium",1.6],performance:["Performance",2.3]};
@@ -281,13 +396,13 @@ const COND=[["Excellent",1.15],["Good",1],["Fair",.78],["Needs work",.45]];
 const NOW=new Date().getFullYear();
 const $=id=>document.getElementById(id);
 const fmt=n=>"R "+Math.round(n).toLocaleString("en-ZA").replace(/,/g," ");
-const rnd=n=>n<2000?Math.round(n/50)*50:n<10000?Math.round(n/100)*100:Math.round(n/500)*500;
+const rnd=n=>n<200?Math.max(10,Math.round(n/10)*10):n<2000?Math.round(n/50)*50:n<10000?Math.round(n/100)*100:Math.round(n/500)*500;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 let S={adj:0,buy:60,foot:"JEG Auto · jegauto.co.za",key:"",quote:[],recent:[]};
 let cur={part:null,body:0,cond:1},hi=0,aiTxt="";
 const makeList=Object.entries(MAKES).flatMap(([c,s])=>s.split(" ").map(m=>[m.replace(/-/g," "),c]));
-$("makes").innerHTML=makeList.map(m=>`<option value="${m[0]}">`).join("");
+$("pn").textContent=Math.floor(P.length/10)*10;$("makes").innerHTML=makeList.map(m=>`<option value="${m[0]}">`).join("");
 
 function classOf(make){const m=(make||"").trim().toLowerCase();const f=makeList.find(x=>x[0].toLowerCase()===m);return f?f[1]:"standard"}
 function ageF(y){y=+y;if(!y||y<1950||y>NOW+1)return[null,1];const a=NOW-y;return a<=3?["≤3 yrs",1.35]:a<=6?["4–6 yrs",1.15]:a<=10?["7–10 yrs",1]:a<=15?["11–15 yrs",.85]:["16+ yrs",.7]}
