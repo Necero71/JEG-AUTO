@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="JEG Auto used car parts price checker. Search a part or engine code, set make, year, body and condition, and get a rough second-hand price range in rand with buy-in and sell figures and a WhatsApp quote sheet. Dark JEG black and yellow theme.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080E0E">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JEG Prices">
+<link rel="preload" href="ui/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<title>JEG Price Check</title>
+<style>
+/* VOICE: JEG Auto counter tool — fast, blunt, workshop-ready.
+   IDEA: a parts-counter price ticket: you call out a part, it prints a range.
+   PICTURE: the live ticket — big rand range on a yellow-marked scale.
+   COLOUR/TYPE: JEG black #080E0E, JEG yellow #FDE901, Sora 400/600/800.
+   LAYOUT: left = lookup form, right = ticket + quote sheet. */
+@font-face{font-family:Sora;font-weight:400;src:url(ui/sora-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Sora;font-weight:600;src:url(ui/sora-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Sora;font-weight:800;src:url(ui/sora-latin-800-normal.woff2) format("woff2")}
+:root{--y:#FDE901;--y-dark:#E0CF00;--k:#080E0E;--surface:#121A1A;--nav:#0D1414;--line:#2E3A3A;--line-soft:#1E2828;--text:#F8F8F8;--muted:#A9B3B3;--wa:#4FCE5D;--bad:#FF6B5B;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--k);color:var(--text)}
+body{font:15px/1.5 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none}
+button,input,select,textarea{font:inherit;color:inherit}
+input,textarea,.sel{user-select:text}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+@media (max-width:820px){
+ body{overflow:auto;-webkit-text-size-adjust:100%}
+ .app{height:auto;min-height:100vh;display:block}
+ .main{display:block!important;overflow:visible!important}
+ .side{border-right:0!important;overflow:visible!important;padding:16px max(16px,env(safe-area-inset-left)) 8px!important}
+ .right{overflow:visible!important;padding:8px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom))!important}
+ .top{position:sticky;top:0;z-index:8;padding:calc(10px + env(safe-area-inset-top)) 16px 10px!important;gap:12px!important}
+ .top img{height:32px!important}.top h1{font-size:15px!important}.top h1>span{font-size:11px!important}
+ .inp,.qty,.price{font-size:16px!important}
+ .ticket{padding:20px 18px 18px 22px!important}
+ .t-name{font-size:20px!important}.t-range{font-size:clamp(26px,8.6vw,44px)!important}
+ .tiles{gap:8px!important}.tile{padding:10px!important}.tile strong{font-size:17px!important}.tile span{font-size:11px!important}
+ .acts .btn{flex:1 1 auto}
+ table{font-size:13px}.price{width:86px!important}.qty{width:46px!important}td,th{padding:8px 4px!important}
+ .sheet h2{flex-wrap:wrap}
+ .ticket,.sheet{scroll-margin-top:84px}
+ .sheet thead{display:none}
+ .sheet table,.sheet tbody,.sheet tfoot{display:block;width:100%}
+ .sheet tfoot tr{display:flex;justify-content:space-between;align-items:center}.sheet tfoot td:empty{display:none}
+ .top .ghost{padding:0 12px;flex:none}
+ #qBody tr{display:grid;grid-template-columns:52px 96px minmax(0,1fr) 40px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+ #qBody td{border:0;padding:0!important}#qBody td:first-child{grid-column:1/-1;font-size:14px}
+ #qBody td.n:nth-child(4){font-weight:600}
+ tfoot td{padding-top:12px!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{display:flex;align-items:center;gap:18px;padding:12px 24px;background:var(--nav);border-bottom:1px solid var(--line-soft)}
+.top img{height:40px}
+.top h1{margin:0;font-size:17px;font-weight:800;line-height:1.1}
+.top h1>span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+.top .sp{flex:1}
+.ghost{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;font-weight:600}
+.ghost:hover{border-color:var(--y);color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+</style>
+<header class="top">
+  <img src="ui/logo.png" alt="JEG Auto">
+  <h1>Used Parts Price Check<span>Rough second-hand estimates · <span id="pn"></span>+ parts · South African market (ZAR)</span></h1>
+  <div class="sp"></div>
+  <button class="ghost" id="btnSettings">Settings</button>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:380px minmax(0,1fr);overflow:hidden}
+.side{padding:22px 22px 28px;border-right:1px solid var(--line-soft);overflow:auto;display:flex;flex-direction:column;gap:18px}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:7px}
+.inp{width:100%;height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:15px;outline:none}
+.inp:focus{border-color:var(--y)}
+.search{position:relative}
+.search .inp{height:54px;font-size:17px;padding-left:46px;border-width:2px}
+.search svg{position:absolute;left:15px;top:17px;width:20px;height:20px;stroke:var(--y)}
+.mw{position:relative}
+#msug{max-height:330px;overflow:auto}
+.mhead{font-size:11.5px;color:var(--muted);padding:6px 10px 4px}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:9;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px #000a}
+.sug[hidden]{display:none}
+.sug button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;border-radius:8px;background:none;cursor:pointer;font-size:14px}
+.sug button small{color:var(--muted);font-size:12px;white-space:nowrap}
+.sug button.on,.sug button:hover{background:var(--line-soft);color:var(--y)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;padding:4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.2}
+.seg button.on{background:var(--y);border-color:var(--y);color:var(--k)}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.cls{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--line-soft);color:var(--y);font-size:11.5px;font-weight:600;margin-left:6px}
+</style>
+<div class="main">
+<aside class="side">
+  <div>
+    <label class="lbl" for="q">What part are you pricing?</label>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input class="inp" id="q" autocomplete="off" spellcheck="false" placeholder="e.g. Hilux 2016 alternator">
+      <div class="sug" id="sug" hidden></div>
+    </div>
+    <p class="hint" style="margin-top:8px">Tip: type the make, year or an engine code (1KD, 2KD, WL…) — they fill in below.</p>
+  </div>
+  <div class="row2">
+    <div><label class="lbl" for="make">Make <span class="cls" id="clsTag">Standard</span></label>
+      <input class="inp" id="make" list="makes" placeholder="Toyota"><datalist id="makes"></datalist></div>
+    <div><label class="lbl" for="year">Year</label><input class="inp" id="year" inputmode="numeric" maxlength="4" placeholder="2015"></div>
+  </div>
+  <div><label class="lbl" for="model">Model</label><div class="mw"><input class="inp" id="model" autocomplete="off" spellcheck="false" placeholder="Pick from the list or type"><div class="sug" id="msug" hidden></div></div></div>
+  <div><span class="lbl">Body type</span><div class="seg" id="body"></div></div>
+  <div><span class="lbl">Condition of the part</span><div class="seg" id="cond"></div></div>
+</aside>
+
+<style>
+.right{overflow:auto;padding:22px 28px 30px;display:flex;flex-direction:column;gap:22px}
+.right>*{flex-shrink:0}
+.ticket{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px 24px;overflow:hidden}
+.ticket::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--y)}
+.t-cat{font-size:12px;font-weight:600;color:var(--y)}
+.t-name{margin:4px 0 2px;font-size:24px;font-weight:800;line-height:1.15}
+.t-veh{color:var(--muted);font-size:14px}
+.t-range{margin:20px 0 6px;font-size:clamp(34px,4.4vw,52px);font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.t-range em{font-style:normal;color:var(--muted);font-weight:400;font-size:.6em;padding:0 .25em;vertical-align:.18em}
+.t-sub{color:var(--muted);font-size:13px}
+.scale{position:relative;height:56px;margin:22px 0 6px}
+.scale .track{position:absolute;left:0;right:0;top:20px;height:10px;border-radius:99px;background:var(--line-soft)}
+.scale .band{position:absolute;top:20px;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--y-dark),var(--y));transition:left .35s,width .35s}
+.scale .pin{position:absolute;top:8px;width:4px;height:34px;margin-left:-2px;border-radius:2px;background:var(--text);transition:left .35s}
+.scale .pin b{position:absolute;top:38px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;white-space:nowrap;color:var(--text)}
+.scale .buy{background:var(--wa)}
+.scale .buy b{color:var(--wa)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.tile{border:1px solid var(--line-soft);border-radius:12px;padding:13px 15px;background:var(--nav)}
+.tile span{display:block;font-size:12px;color:var(--muted)}
+.tile strong{display:block;font-size:22px;font-weight:800;margin-top:2px;white-space:nowrap}
+.tile.g strong{color:var(--wa)}.tile.y strong{color:var(--y)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--text);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--y);color:var(--k);font-weight:800;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--y-dark)}
+.btn.sec{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.sec:hover{border-color:var(--y);color:var(--y)}
+.btn.wa{background:var(--wa);color:#04140a}
+.btn[disabled]{opacity:.45;cursor:default}
+.fits{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fits>span{font-size:12.5px;color:var(--muted);width:100%;margin-bottom:2px}.fits>span b{color:var(--y)}
+.fit{min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--nav);cursor:pointer;font-size:12.5px;font-weight:600}
+.fit small{color:var(--muted);font-weight:400;margin-left:4px}.fit:hover{border-color:var(--y)}
+.fit.on{background:var(--y);border-color:var(--y);color:var(--k)}.fit.on small{color:#3a3a00}
+.ai{margin-top:16px;padding:13px 15px;border-radius:12px;border:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+.ai[hidden]{display:none}.ai b{color:var(--text)}
+.empty{padding:40px 0 10px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:20px;margin-bottom:6px}
+</style>
+<main class="right">
+  <section class="ticket" id="ticket" aria-live="polite"></section>
+
+<style>
+.sheet h2{margin:0 0 10px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.sheet h2 .sp{flex:1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:12px}
+.qty{width:58px;height:34px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);text-align:right}
+.price{width:110px;height:34px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);text-align:right}
+.x{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--muted)}
+.x:hover{color:var(--bad);border-color:var(--bad)}
+tfoot td{border:0;font-weight:800;font-size:16px}
+tfoot td.n{color:var(--y);font-size:20px}
+.recent{display:flex;flex-wrap:wrap;gap:8px}
+.recent button{padding:6px 12px;border-radius:999px;border:1px solid var(--line-soft);background:var(--nav);cursor:pointer;font-size:12.5px;color:var(--muted)}
+.recent button:hover{color:var(--y);border-color:var(--y)}
+.note{font-size:11.5px;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--y);color:var(--k);font-weight:800;padding:10px 18px;border-radius:999px;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+  <section class="sheet">
+    <h2>Quote sheet <span class="sp"></span>
+      <button class="btn sec" id="btnClear" style="min-height:36px;font-size:12.5px">Clear</button>
+      <button class="btn wa" id="btnCopyQuote" style="min-height:36px;font-size:12.5px">Send to WhatsApp</button></h2>
+    <table><thead><tr><th>Part</th><th class="n">Qty</th><th class="n">Price each (R)</th><th class="n">Line</th><th></th></tr></thead>
+      <tbody id="qBody"></tbody><tfoot id="qFoot"></tfoot></table>
+  </section>
+  <section class="sheet"><h2>Recent lookups</h2><div class="recent" id="recent"></div></section>
+  <p class="note">Estimates are rough guides from a built-in price book (Dec 2026, ZAR) — they shift with stock, region and demand. Use Settings → market adjust to tune them to what you're actually seeing.</p>
+</main>
+</div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20}
+.modal[hidden]{display:none}
+.card{width:min(480px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.card h3{margin:0;font-size:18px;font-weight:800}
+.range{display:flex;align-items:center;gap:12px}.range input{flex:1;accent-color:var(--y)}.range output{width:56px;text-align:right;font-weight:800;color:var(--y)}
+</style>
+<div class="modal" id="modal" hidden>
+  <div class="card">
+    <h3>Settings</h3>
+    <div><span class="lbl">Market adjust (nudge every estimate up or down)</span>
+      <div class="range"><input type="range" id="sAdj" min="-40" max="60" step="5"><output id="oAdj"></output></div></div>
+    <div><span class="lbl">Trade buy-in — pay up to this % of the market middle</span>
+      <div class="range"><input type="range" id="sBuy" min="30" max="85" step="5"><output id="oBuy"></output></div></div>
+    <div><label class="lbl" for="sFoot">Quote footer</label><input class="inp" id="sFoot"></div>
+    <div><label class="lbl" for="sKey">Anthropic API key (optional — turns on “AI second opinion”)</label>
+      <input class="inp" id="sKey" type="password" placeholder="sk-ant-…"><p class="hint" style="margin-top:6px">Saved only on this device. Leave blank to run fully offline.</p></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="sDone">Done</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ---------- price book: [name, category, low, high, aliases] — standard car, good used condition, 6–10 yrs old, ZAR ---------- */
+const P=[
+["Engine – small petrol (1.0–1.6)","Engines & drivetrain",12000,22000,"motor engine 1.0 1.2 1.3 1.4 1.5 1.6 petrol z14xep 1zr"],
+["Engine – petrol (1.8–2.5)","Engines & drivetrain",18000,35000,"motor engine 1.8 2.0 2.2 2.4 2.5 2.7 petrol 2tr 1tr 2zr"],
+["Engine – turbo petrol (TSI/TFSI/EcoBoost)","Engines & drivetrain",22000,45000,"motor engine turbo tsi tfsi ecoboost gti cax cbz"],
+["Engine – diesel (1.5–2.5)","Engines & drivetrain",25000,50000,"motor engine diesel tdi crdi dci gd-6 d4d 2.4 2kd 2gd wl p4at yd25 d4cb 4ja1 n47 om651"],
+["Engine – diesel bakkie (2.7–3.2)","Engines & drivetrain",45000,75000,"motor engine diesel 1kd 3.0 d4d 2.8 gd6 3.2 tdci ranger hilux d-4d 1gd we p5at 4jj1 om642"],
+["Engine – V6 / V8 petrol","Engines & drivetrain",40000,80000,"motor engine v6 v8 1gr 4.0 vr6 bub"],
+["Cylinder head","Engines & drivetrain",3500,8000,"head top"],
+["Turbocharger","Engines & drivetrain",4000,9000,"turbo"],
+["Gearbox – manual","Engines & drivetrain",6000,14000,"gearbox manual transmission box"],
+["Gearbox – automatic","Engines & drivetrain",10000,25000,"gearbox auto automatic transmission box"],
+["Gearbox – DSG / dual-clutch","Engines & drivetrain",15000,35000,"dsg dual clutch s-tronic gearbox"],
+["Differential","Engines & drivetrain",4000,9000,"diff"],
+["Transfer case","Engines & drivetrain",6000,14000,"transfer box 4x4"],
+["Prop shaft","Engines & drivetrain",1500,3500,"propshaft drive shaft"],
+["CV joint / driveshaft","Engines & drivetrain",600,1500,"cv shaft axle half shaft"],
+["Starter motor","Electrical",800,1800,"starter"],
+["Alternator","Electrical",900,2200,"alt dynamo"],
+["ECU / engine computer","Electrical",1500,4500,"ecu computer brain module"],
+["Body control module (BCM)","Electrical",1200,3500,"bcm module"],
+["Instrument cluster","Electrical",900,2500,"cluster speedo dash clocks"],
+["Radio / head unit (OEM)","Electrical",600,2000,"radio head unit"],
+["Infotainment screen","Electrical",2000,6000,"screen display navigation sat nav"],
+["Window motor / regulator","Electrical",350,800,"window regulator winder"],
+["Door lock actuator","Electrical",250,600,"central locking lock"],
+["Ignition barrel & key","Electrical",500,1400,"ignition key barrel"],
+["Wiper motor","Electrical",400,900,"wiper"],
+["Blower / heater fan motor","Electrical",400,900,"blower fan heater"],
+["Airbag – driver","Electrical",1000,2500,"airbag srs"],
+["Airflow / MAF sensor","Electrical",400,1000,"maf sensor"],
+["Oxygen / lambda sensor","Electrical",250,700,"o2 lambda sensor"],
+["Reverse camera","Electrical",400,1200,"camera"],
+["Radiator","Cooling & AC",700,1800,"radiator rad"],
+["Radiator fan","Cooling & AC",600,1500,"fan cooling"],
+["Intercooler","Cooling & AC",900,2200,"intercooler"],
+["Water pump","Cooling & AC",400,900,"water pump"],
+["Aircon compressor","Cooling & AC",1500,3800,"aircon ac compressor"],
+["Aircon condenser","Cooling & AC",600,1400,"condenser ac"],
+["Fuel pump","Fuel & exhaust",600,1500,"fuel pump"],
+["Fuel injector (each)","Fuel & exhaust",400,1200,"injector"],
+["Throttle body","Fuel & exhaust",700,1800,"throttle"],
+["Intake manifold","Fuel & exhaust",600,1500,"inlet manifold"],
+["Exhaust manifold","Fuel & exhaust",600,1400,"extractor manifold"],
+["Catalytic converter","Fuel & exhaust",1500,4000,"cat converter"],
+["DPF (diesel particulate filter)","Fuel & exhaust",3000,8000,"dpf"],
+["Exhaust back box / silencer","Fuel & exhaust",500,1200,"silencer muffler exhaust"],
+["Power steering pump","Steering & suspension",700,1600,"steering pump"],
+["Steering rack","Steering & suspension",1500,4000,"rack"],
+["Shock absorber (each)","Steering & suspension",300,700,"shock strut"],
+["Coil spring (each)","Steering & suspension",200,450,"spring"],
+["Control arm","Steering & suspension",350,800,"wishbone a-arm"],
+["Hub / steering knuckle","Steering & suspension",600,1400,"hub knuckle stub"],
+["Rear axle","Steering & suspension",2500,6000,"axle beam"],
+["Leaf springs (pair)","Steering & suspension",1200,2800,"leaf spring"],
+["Brake caliper","Brakes",400,1000,"caliper"],
+["ABS pump / module","Brakes",1500,4000,"abs"],
+["Bonnet","Body panels",1500,3500,"hood bonnet"],
+["Front bumper","Body panels",1200,3000,"bumper front"],
+["Rear bumper","Body panels",1000,2800,"bumper rear"],
+["Front fender / wing","Body panels",700,1600,"fender wing"],
+["Door – complete","Body panels",1800,4000,"door"],
+["Door shell","Body panels",1000,2200,"door shell"],
+["Boot lid / tailgate","Body panels",1500,3800,"boot tailgate hatch"],
+["Grille","Body panels",400,1200,"grill"],
+["Front cut / nose cut","Body panels",8000,20000,"nose cut front cut"],
+["Rear cut","Body panels",6000,15000,"back cut"],
+["Radiator support / panel","Body panels",600,1500,"radiator support slam panel"],
+["Load bin (bakkie)","Body panels",5000,12000,"bin load box bakkie"],
+["Canopy (bakkie)","Body panels",4000,10000,"canopy"],
+["Side mirror – electric","Glass & mirrors",600,1500,"mirror wing mirror"],
+["Side mirror – manual","Glass & mirrors",300,700,"mirror manual"],
+["Windscreen","Glass & mirrors",900,2200,"windscreen windshield"],
+["Rear windscreen","Glass & mirrors",600,1500,"rear glass back window"],
+["Door glass","Glass & mirrors",300,700,"window glass"],
+["Headlight – halogen","Lights",700,1600,"headlight head lamp"],
+["Headlight – xenon / LED","Lights",2500,7000,"headlight xenon led hid matrix"],
+["Tail light","Lights",400,1100,"tail light lamp taillight"],
+["Fog light","Lights",200,500,"fog"],
+["Mag wheel (single)","Wheels",800,2000,"mag rim alloy wheel"],
+["Mag wheels + tyres (set of 4)","Wheels",4000,9000,"mags set tyres rims"],
+["Steel rim (single)","Wheels",200,450,"steel rim"],
+["Front seats (pair)","Interior",2000,5000,"seats front"],
+["Rear seat","Interior",1200,3000,"seat back rear"],
+["Dashboard","Interior",1500,4000,"dash"],
+["Steering wheel","Interior",500,1500,"steering wheel"],
+["Door card / panel","Interior",300,700,"door card trim"],
+["Centre console","Interior",400,1200,"console"],
+["Seatbelt","Interior",300,700,"belt"],
+["Headlight globe / bulb (H4, H7, H1)","Lights",60,180,"globe bulb lamp h4 h7 h1 h11 h3 headlight globe"],
+["Xenon / HID globe (D1S, D2S, D3S)","Lights",250,700,"xenon globe hid bulb d1s d2s d3s d4s"],
+["LED headlight bulb","Lights",150,450,"led globe bulb conversion"],
+["Brake / tail light globe","Lights",20,60,"globe bulb brake stop tail 21w"],
+["Indicator globe","Lights",15,50,"indicator bulb globe amber"],
+["Xenon ballast / igniter","Lights",500,1500,"ballast igniter xenon control unit"],
+["Headlight levelling motor","Lights",250,600,"levelling motor leveling adjuster"],
+["Headlight lens / cover","Lights",200,600,"headlight lens cover glass"],
+["Daytime running light (DRL)","Lights",300,900,"drl daytime running"],
+["Front indicator lamp","Lights",200,500,"indicator corner lamp"],
+["Side repeater indicator","Lights",100,300,"side repeater indicator fender light"],
+["Number plate light","Lights",80,200,"number plate licence plate light"],
+["Interior / dome light","Lights",100,300,"dome light interior light map light"],
+["Third brake light","Lights",150,400,"third brake light high stop"],
+["Fuse box","Electrical",400,1200,"fuse box fusebox"],
+["Relay","Electrical",50,150,"relay"],
+["Indicator / wiper stalk","Electrical",300,800,"stalk combination switch indicator wiper switch"],
+["Clock spring (airbag spiral)","Electrical",400,1000,"clockspring spiral cable squib"],
+["Window switch","Electrical",150,450,"window switch master switch"],
+["Mirror switch","Electrical",100,300,"mirror switch"],
+["Headlight switch","Electrical",150,400,"light switch headlight switch"],
+["Hazard switch","Electrical",80,250,"hazard switch"],
+["Ignition coil","Electrical",200,600,"coil pack ignition coil"],
+["Glow plug (each)","Electrical",80,200,"glow plug"],
+["Crank position sensor","Electrical",200,500,"crank sensor crankshaft ckp"],
+["Cam position sensor","Electrical",200,500,"cam sensor camshaft cmp"],
+["ABS / wheel speed sensor","Electrical",200,500,"abs sensor wheel speed sensor"],
+["Coolant temperature sensor","Electrical",100,300,"temp sensor coolant sensor"],
+["MAP / boost sensor","Electrical",250,600,"map sensor boost sensor pressure sensor"],
+["Knock sensor","Electrical",150,400,"knock sensor"],
+["Parking sensor (each)","Electrical",150,400,"parking sensor pdc"],
+["Accelerator pedal","Electrical",400,1000,"throttle pedal accelerator pedal"],
+["Wiring harness – engine","Electrical",1500,4000,"wiring harness loom engine"],
+["Wiring harness – body / dash","Electrical",1000,3000,"wiring harness loom body dash"],
+["Horn","Electrical",80,200,"horn hooter"],
+["Speaker (each)","Electrical",80,300,"speaker tweeter"],
+["Key / remote fob (unprogrammed)","Electrical",300,900,"key fob remote smart key"],
+["Immobiliser module","Electrical",500,1500,"immobiliser immobilizer"],
+["Battery (used)","Electrical",300,700,"battery"],
+["Heater / aircon control panel","Electrical",300,900,"climate control aircon controls heater controls"],
+["EGR valve","Engines & drivetrain",500,1500,"egr valve"],
+["VVT solenoid","Engines & drivetrain",200,600,"vvt solenoid vanos oil control valve"],
+["Oil pump","Engines & drivetrain",400,1000,"oil pump"],
+["Oil cooler","Engines & drivetrain",300,800,"oil cooler"],
+["Sump / oil pan","Engines & drivetrain",300,900,"sump oil pan"],
+["Valve / rocker cover","Engines & drivetrain",300,900,"valve cover rocker cover tappet cover"],
+["Timing cover","Engines & drivetrain",300,800,"timing cover"],
+["Flywheel","Engines & drivetrain",600,1500,"flywheel"],
+["Dual-mass flywheel","Engines & drivetrain",1500,3500,"dmf dual mass flywheel"],
+["Crank pulley","Engines & drivetrain",200,600,"crank pulley harmonic balancer"],
+["Belt tensioner","Engines & drivetrain",200,500,"tensioner idler pulley"],
+["Engine mount","Engines & drivetrain",200,600,"engine mount mounting"],
+["Gearbox mount","Engines & drivetrain",150,450,"gearbox mount transmission mount"],
+["Gear lever / shifter","Engines & drivetrain",300,900,"gear lever shifter linkage"],
+["Gear selector cables","Engines & drivetrain",200,600,"gear cables selector cable"],
+["Clutch master / slave cylinder","Engines & drivetrain",200,600,"clutch master slave cylinder"],
+["Vacuum pump","Engines & drivetrain",400,1000,"vacuum pump"],
+["Diesel injection pump","Fuel & exhaust",3000,9000,"diesel pump injection pump high pressure pump hp pump"],
+["Common rail","Fuel & exhaust",800,2000,"common rail fuel rail"],
+["Fuel tank","Fuel & exhaust",800,2000,"fuel tank petrol tank"],
+["Fuel cap / flap","Fuel & exhaust",80,250,"fuel cap fuel flap petrol flap"],
+["Air filter box","Fuel & exhaust",250,700,"airbox air filter box air cleaner"],
+["Exhaust pipe section","Fuel & exhaust",200,600,"exhaust pipe"],
+["Exhaust flex pipe","Fuel & exhaust",200,500,"flex pipe"],
+["Thermostat housing","Cooling & AC",150,400,"thermostat housing"],
+["Coolant expansion tank","Cooling & AC",150,400,"expansion tank coolant tank reservoir"],
+["Heater core","Cooling & AC",400,900,"heater core heater matrix"],
+["Aircon evaporator","Cooling & AC",500,1200,"evaporator"],
+["Aircon pipes","Cooling & AC",200,600,"aircon pipe ac hose"],
+["Radiator hose","Cooling & AC",80,200,"radiator hose pipe"],
+["Washer bottle & pump","Cooling & AC",150,400,"washer bottle washer pump windscreen washer"],
+["Brake booster & master cylinder","Brakes",600,1500,"brake booster master cylinder servo"],
+["Brake drum","Brakes",150,400,"drum"],
+["Handbrake lever","Brakes",200,500,"handbrake hand brake"],
+["Tie rod end","Steering & suspension",100,300,"tie rod track rod"],
+["Stabiliser link","Steering & suspension",80,200,"stabiliser link sway bar link drop link"],
+["Sway bar","Steering & suspension",300,800,"sway bar anti roll bar stabiliser bar"],
+["Torsion bar","Steering & suspension",400,1000,"torsion bar"],
+["Rear wheel hub / bearing","Steering & suspension",300,800,"wheel bearing hub"],
+["Strut mount","Steering & suspension",100,300,"strut mount top mount"],
+["Subframe","Steering & suspension",1000,2500,"subframe cradle crossmember"],
+["Door handle – outside","Body panels",150,450,"door handle outer"],
+["Door handle – inside","Interior",80,250,"inner door handle"],
+["Door lock / latch","Body panels",250,650,"door lock latch mechanism"],
+["Door hinge","Body panels",150,400,"hinge"],
+["Bonnet catch / latch","Body panels",150,400,"bonnet catch latch release"],
+["Bumper bracket","Body panels",80,250,"bumper bracket clip"],
+["Bumper reinforcement","Body panels",400,1000,"crash bar bumper beam reinforcement"],
+["Wheel arch liner","Body panels",150,400,"arch liner fender liner splash guard"],
+["Mudflap","Body panels",50,150,"mudflap mud flap"],
+["Badge / emblem","Body panels",50,200,"badge emblem logo"],
+["Wiper arm","Body panels",100,300,"wiper arm"],
+["Spoiler","Body panels",400,1500,"spoiler wing"],
+["Roof rails","Body panels",600,1800,"roof rails roof racks"],
+["Tow bar","Body panels",800,2000,"tow bar towbar tow hitch"],
+["Nudge bar / bull bar","Body panels",1200,3500,"nudge bar bull bar"],
+["Side steps","Body panels",1000,2500,"side steps running boards"],
+["Sunroof glass","Glass & mirrors",800,2000,"sunroof"],
+["Quarter glass","Glass & mirrors",200,600,"quarter glass quarter window"],
+["Mirror glass","Glass & mirrors",80,250,"mirror glass"],
+["Mirror cover","Glass & mirrors",100,300,"mirror cover cap"],
+["Rear-view mirror","Interior",150,450,"rear view mirror inside mirror"],
+["Front seat (single)","Interior",800,2200,"seat driver seat passenger seat"],
+["Sun visor","Interior",80,250,"sun visor"],
+["Glove box","Interior",200,600,"glovebox cubby"],
+["Armrest","Interior",150,500,"armrest"],
+["Parcel shelf","Interior",150,450,"parcel shelf"],
+["Headlining","Interior",300,800,"headlining roof lining"],
+["Carpet","Interior",400,1000,"carpet"],
+["Floor mats (set)","Interior",150,500,"floor mats"],
+["Pedal box","Interior",300,800,"pedals pedal box"],
+["Tyre (used, each)","Wheels",300,900,"tyre tire"],
+["Spare wheel (complete)","Wheels",500,1200,"spare wheel spare tyre"],
+["Hub cap / wheel cover","Wheels",50,200,"hubcap wheel cover"],
+["Jack & wheel spanner","Wheels",150,400,"jack spanner tools"]
+];
+const MAKES={budget:"Suzuki Renault Datsun Chery Proton Tata Mahindra Fiat Kia-Picanto",standard:"Toyota VW Volkswagen Ford Hyundai Kia Mazda Honda Nissan Opel Chevrolet Isuzu Peugeot Citroen Haval GWM Mitsubishi Subaru Skoda",premium:"BMW Mercedes-Benz Mercedes Audi Volvo Lexus Jaguar Land-Rover Range-Rover Mini Jeep Alfa-Romeo",performance:"Porsche Maserati"};
+const CLASS={budget:["Budget",.8],standard:["Standard",1],premium:["Premium",1.6],performance:["Performance",2.3]};
+const BODY=[["Hatch / sedan",1],["SUV",1.2],["Bakkie",1.15],["Van / LCV",1.1]];
+const COND=[["Excellent",1.15],["Good",1],["Fair",.78],["Needs work",.45]];
+const NOW=new Date().getFullYear();
+/* fitment: code -> [description, price-book part, [[make, model, years, body 0 hatch/sedan 1 SUV 2 bakkie 3 van]]] */
+const DE1="Engine – diesel (1.5–2.5)",DEB="Engine – diesel bakkie (2.7–3.2)",PE2="Engine – petrol (1.8–2.5)",PE1="Engine – small petrol (1.0–1.6)",V6="Engine – V6 / V8 petrol",TP="Engine – turbo petrol (TSI/TFSI/EcoBoost)";
+const FIT={
+"1KD":["Toyota 3.0 D-4D diesel",DEB,[["Toyota","Hilux 3.0 D-4D","2005–2016",2],["Toyota","Fortuner 3.0 D-4D","2005–2016",1],["Toyota","Land Cruiser Prado 3.0 D-4D","2003–2015",1]]],
+"2KD":["Toyota 2.5 D-4D diesel",DE1,[["Toyota","Hilux 2.5 D-4D","2005–2016",2],["Toyota","Fortuner 2.5 D-4D","2012–2016",1],["Toyota","Quantum / Hiace 2.5 D-4D","2005–2019",3]]],
+"1GD":["Toyota 2.8 GD-6 diesel",DEB,[["Toyota","Hilux 2.8 GD-6","2016–on",2],["Toyota","Fortuner 2.8 GD-6","2016–on",1],["Toyota","Land Cruiser Prado 2.8 GD-6","2016–on",1],["Toyota","Quantum / Hiace 2.8 GD-6","2019–on",3]]],
+"2GD":["Toyota 2.4 GD-6 diesel",DE1,[["Toyota","Hilux 2.4 GD-6","2016–on",2],["Toyota","Fortuner 2.4 GD-6","2016–on",1]]],
+"1GR":["Toyota 4.0 V6 petrol",V6,[["Toyota","Hilux 4.0 V6","2005–2016",2],["Toyota","Fortuner 4.0 V6","2005–2022",1],["Toyota","Land Cruiser Prado 4.0 V6","2003–on",1],["Toyota","Land Cruiser 70 4.0 V6","2007–on",2],["Toyota","FJ Cruiser 4.0 V6","2011–2016",1]]],
+"2TR":["Toyota 2.7 VVTi petrol",PE2,[["Toyota","Hilux 2.7 VVTi","2005–on",2],["Toyota","Fortuner 2.7 VVTi","2005–on",1],["Toyota","Quantum / Hiace 2.7 VVTi","2005–on",3],["Toyota","Land Cruiser Prado 2.7","2003–2015",1]]],
+"1TR":["Toyota 2.0 VVTi petrol",PE2,[["Toyota","Hilux 2.0 VVTi","2005–on",2]]],
+"2ZR":["Toyota 1.8 Dual VVTi petrol",PE2,[["Toyota","Corolla 1.8","2007–2019",0],["Toyota","Corolla Quest 1.8","2014–2020",0]]],
+"1ZR":["Toyota 1.6 Dual VVTi petrol",PE1,[["Toyota","Corolla 1.6","2007–2019",0],["Toyota","Corolla Quest 1.6","2014–2020",0],["Toyota","Auris 1.6","2007–2012",0]]],
+"WL":["Mazda / Ford 2.5 diesel",DE1,[["Mazda","Drifter / B2500 2.5D","1999–2006",2],["Ford","Ranger 2.5 diesel","1999–2011",2],["Mazda","BT-50 2.5 CRDi","2007–2011",2]]],
+"WE":["Mazda / Ford 3.0 diesel",DEB,[["Ford","Ranger 3.0 TDCi","2007–2011",2],["Mazda","BT-50 3.0 CRDi","2007–2011",2],["Ford","Everest 3.0 TDCi","2009–2015",1]]],
+"P5AT":["Ford 3.2 Duratorq TDCi",DEB,[["Ford","Ranger 3.2 TDCi","2011–2022",2],["Ford","Everest 3.2 TDCi","2015–2022",1],["Mazda","BT-50 3.2","2012–2020",2]]],
+"P4AT":["Ford 2.2 Duratorq TDCi",DE1,[["Ford","Ranger 2.2 TDCi","2011–2022",2],["Mazda","BT-50 2.2","2012–2020",2]]],
+"YD25":["Nissan 2.5 dCi diesel",DE1,[["Nissan","Navara 2.5 dCi","2006–2015",2],["Nissan","NP300 Hardbody 2.5 dCi","2008–2021",2],["Nissan","Pathfinder 2.5 dCi","2005–2014",1]]],
+"D4CB":["Hyundai / Kia 2.5 CRDi",DE1,[["Hyundai","H-1 / Starex 2.5 CRDi","2008–2021",3],["Kia","Sorento 2.5 CRDi","2002–2009",1]]],
+"4JJ1":["Isuzu 3.0 D-Teq diesel",DEB,[["Isuzu","KB 300 D-Teq","2007–2013",2],["Isuzu","D-Max / KB 300","2013–2022",2],["Isuzu","MU-X 3.0","2017–on",1]]],
+"4JA1":["Isuzu 2.5 diesel",DE1,[["Isuzu","KB 250 D","1997–2013",2]]],
+"N47":["BMW 2.0 diesel",DE1,[["BMW","120d (E87)","2007–2013",0],["BMW","320d (E90)","2007–2012",0],["BMW","520d (F10)","2010–2014",0],["BMW","X1 sDrive20d","2009–2015",1],["BMW","X3 xDrive20d","2010–2014",1]]],
+"OM651":["Mercedes 2.1 CDI diesel",DE1,[["Mercedes Benz","C 220 / C 250 CDI","2009–2015",0],["Mercedes Benz","E 220 / E 250 CDI","2009–2016",0],["Mercedes Benz","Sprinter 2.1 CDI","2009–2018",3],["Mercedes Benz","Vito / Viano 2.1 CDI","2010–2019",3]]],
+"OM642":["Mercedes 3.0 V6 CDI diesel",DEB,[["Mercedes Benz","ML 350 CDI","2009–2015",1],["Mercedes Benz","E 350 CDI","2009–2016",0],["Mercedes Benz","Sprinter 3.0 CDI","2006–2018",3]]],
+"BUB":["VW 3.2 VR6 petrol",V6,[["VW","Golf 5 R32","2005–2009",0],["Audi","A3 3.2 quattro","2004–2009",0],["Audi","TT 3.2","2006–2010",0]]],
+"CAX":["VW 1.4 TSI petrol",TP,[["VW","Golf 6 1.4 TSI","2009–2013",0],["VW","Jetta 6 1.4 TSI","2011–2015",0],["VW","Tiguan 1.4 TSI","2011–2016",1],["Audi","A3 1.4 TFSI","2008–2013",0]]],
+"CBZ":["VW 1.2 TSI petrol",TP,[["VW","Polo 6R 1.2 TSI","2010–2014",0],["VW","Golf 6 1.2 TSI","2010–2013",0]]],
+"Z14XEP":["Opel 1.4 petrol",PE1,[["Opel","Corsa C / D 1.4","2004–2014",0],["Opel","Astra H 1.4","2004–2010",0],["Opel","Meriva 1.4","2003–2010",1]]]
+};
+/* model catalogue per make — :s SUV, :k bakkie, :v van (default hatch/sedan) */
+const MODELS=Object.fromEntries(Object.entries({
+toyota:"Hilux:k,Fortuner:s,Corolla,Corolla Cross:s,Corolla Quest,Yaris,Etios,Starlet,Urban Cruiser:s,RAV4:s,Land Cruiser Prado:s,Land Cruiser 70:k,Land Cruiser 200/300:s,Quantum / Hiace:v,Avanza:v,Rumion:v,Agya,Auris",
+vw:"Polo,Polo Vivo,Golf,Jetta,Passat,Up!,Tiguan:s,T-Cross:s,T-Roc:s,Touareg:s,Amarok:k,Caddy:v,Transporter:v",
+ford:"Ranger:k,Everest:s,EcoSport:s,Fiesta,Figo,Focus,Kuga:s,Territory:s,Bantam:k,Transit:v,Tourneo:v",
+nissan:"NP200:k,NP300 Hardbody:k,Navara:k,Almera,Micra,Tiida,Livina,Qashqai:s,X-Trail:s,Magnite:s,Juke:s,Pathfinder:s,Patrol:s,NV200:v",
+hyundai:"i10,Grand i10,i20,Accent,Elantra,Venue:s,Creta:s,Tucson:s,Santa Fe:s,H100:k,H-1 / Staria:v",
+kia:"Picanto,Rio,Pegas,Cerato,Sonet:s,Seltos:s,Sportage:s,Sorento:s,K2700:k",
+mazda:"Mazda2,Mazda3,CX-3:s,CX-30:s,CX-5:s,BT-50:k,Drifter:k",
+honda:"Brio,Amaze,Jazz,Fit,Ballade,Civic,HR-V:s,BR-V:s,CR-V:s",
+isuzu:"D-Max:k,KB:k,MU-X:s",
+opel:"Corsa,Astra,Meriva:s,Mokka:s,Crossland:s,Corsa Utility:k",
+chevrolet:"Spark,Aveo,Sonic,Cruze,Utility:k,Captiva:s,Trailblazer:s",
+renault:"Kwid,Sandero,Clio,Triber,Duster:s,Kiger:s,Captur:s",
+suzuki:"Swift,Dzire,Baleno,Celerio,Ignis,Ertiga:v,Fronx:s,Vitara Brezza:s,Grand Vitara:s,Jimny:s,Super Carry:k",
+bmw:"1 Series,2 Series,3 Series,4 Series,5 Series,X1:s,X3:s,X5:s",
+"mercedes benz":"A-Class,C-Class,E-Class,GLA:s,GLC:s,ML / GLE:s,Vito:v,Sprinter:v,X-Class:k",
+audi:"A1,A3,A4,A5,A6,Q2:s,Q3:s,Q5:s,Q7:s,TT",
+mitsubishi:"Triton:k,Pajero:s,Pajero Sport:s,ASX:s,Outlander:s,Xpander:v",
+haval:"Jolion:s,H6:s,H2:s",gwm:"P-Series:k,Steed:k",datsun:"Go,Go+",chery:"Tiggo 4 Pro:s,Tiggo 7 Pro:s,Tiggo 8 Pro:s",
+mahindra:"Pik Up:k,Scorpio:s,XUV300:s,XUV700:s",subaru:"Impreza,Forester:s,Outback:s",peugeot:"208,2008:s,3008:s",
+"land rover":"Defender:s,Discovery:s,Range Rover Evoque:s,Range Rover Sport:s",jeep:"Wrangler:s,Grand Cherokee:s,Renegade:s",
+mini:"Cooper,Countryman:s",volvo:"XC40:s,XC60:s,XC90:s",porsche:"911,Cayenne:s,Macan:s"
+}).map(([k,v])=>[k,v.split(",").map(m=>{const [n,b]=m.split(":");return[n,{s:1,k:2,v:3}[b]||0]})]));
+const MK_ALIAS={volkswagen:"vw",mercedes:"mercedes benz","mercedes-benz":"mercedes benz","range rover":"land rover"};
+const mkKey=m=>{m=(m||"").trim().toLowerCase();return MK_ALIAS[m]||m};
+function findCode(q){for(const raw of q.split(/[\s,\/]+/)){const t=raw.toUpperCase().replace(/[^A-Z0-9]/g,"");if(!t)continue;
+  for(const c in FIT){if(c.length<=2&&raw.replace(/[^A-Za-z]/g,"")!==raw.replace(/[^A-Za-z]/g,"").toUpperCase())continue;
+    if(t===c||(t.startsWith(c)&&t.length<=c.length+4&&/^[A-Z]+[0-9]*$/.test(t.slice(c.length))))return c}}return null}
+function unkCode(q){for(const raw of q.split(/\s+/)){const t=raw.replace(/[^A-Za-z0-9-]/g,"");
+  if(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9-]{3,12}$/.test(t)&&!/^(19|20)\d\d$/.test(t)&&!/^[hd]\d{1,2}[a-z]?$/i.test(t)&&!/^\d+x\d+$/i.test(t)&&!/^(gd-?6|d-?4d|v6|v8|r32|6r|mk\d|e\d\d|f\d\d)$/i.test(t))return t.toUpperCase()}return null}
+
+const $=id=>document.getElementById(id);
+const fmt=n=>"R "+Math.round(n).toLocaleString("en-ZA").replace(/,/g," ");
+const rnd=n=>n<200?Math.max(10,Math.round(n/10)*10):n<2000?Math.round(n/50)*50:n<10000?Math.round(n/100)*100:Math.round(n/500)*500;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const LS="jeg-price-check";
+const store={load:async()=>{if(window.loadState)return JSON.parse(await window.loadState()||"{}");try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return{}}},
+  save:s=>{if(window.saveState)return window.saveState(s);try{localStorage.setItem(LS,s)}catch(e){}}};
+async function callAI(key,prompt){
+  if(window.aiEstimate)return window.aiEstimate(key,"",prompt);
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:"claude-haiku-5-5",max_tokens:700,messages:[{role:"user",content:prompt}]})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error&&j.error.message||("AI service returned "+r.status));
+  return (j.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("")}
+let S={adj:0,buy:60,foot:"JEG Auto · jegauto.co.za",key:"",quote:[],recent:[]};
+let cur={part:null,body:0,cond:1},hi=0,aiTxt="";
+const makeList=Object.entries(MAKES).flatMap(([c,s])=>s.split(" ").map(m=>[m.replace(/-/g," "),c]));
+$("pn").textContent=Math.floor(P.length/10)*10;$("makes").innerHTML=makeList.map(m=>`<option value="${m[0]}">`).join("");
+
+function classOf(make){const m=(make||"").trim().toLowerCase();const f=makeList.find(x=>x[0].toLowerCase()===m);return f?f[1]:"standard"}
+function ageF(y){y=+y;if(!y||y<1950||y>NOW+1)return[null,1];const a=NOW-y;return a<=3?["≤3 yrs",1.35]:a<=6?["4–6 yrs",1.15]:a<=10?["7–10 yrs",1]:a<=15?["11–15 yrs",.85]:["16+ yrs",.7]}
+
+function search(q){
+  const t=q.toLowerCase().replace(/[^a-z0-9.\- ]/g," ").split(/\s+/).filter(w=>w&&!/^(19|20)\d\d$/.test(w)&&!makeList.some(m=>m[0].toLowerCase()===w));
+  if(!t.length)return[];
+  return P.map((p,i)=>{const hay=(p[0]+" "+p[4]).toLowerCase();let s=0;for(const w of t){if(hay.includes(w))s+=w.length>2?3:1;else if(w.length>3&&hay.includes(w.slice(0,4)))s+=1}
+    const nm=p[0].toLowerCase();for(const w of t)if(nm.includes(w))s+=1;if(nm.startsWith(t[0]))s+=2;return[s-nm.length*.01,i]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,7).map(x=>x[1]);
+}
+function sniff(q){
+  const y=q.match(/\b(19[5-9]\d|20[0-3]\d)\b/);if(y)$("year").value=y[1];
+  const w=q.toLowerCase().split(/\s+/);const mk=makeList.find(m=>w.includes(m[0].toLowerCase().split(" ")[0]));
+  if(mk&&!$("make").value)$("make").value=mk[0];
+}
+function calc(){
+  const p=P[cur.part];const cl=classOf($("make").value);const [ageL,af]=ageF($("year").value);
+  const f=CLASS[cl][1]*BODY[cur.body][1]*COND[cur.cond][1]*af*(1+S.adj/100);
+  const lo=rnd(p[2]*f),hiV=rnd(p[3]*f),mid=rnd((lo+hiV)/2);
+  return{p,cl,ageL,af,lo,hi:hiV,mid,buy:rnd(mid*S.buy/100)};
+}
+function vehStr(){return[$("make").value,$("model").value,$("year").value].filter(Boolean).join(" ")||"Any vehicle"}
+
+function render(){
+  $("clsTag").textContent=CLASS[classOf($("make").value)][0];
+  [...$("body").children].forEach((b,i)=>b.classList.toggle("on",i===cur.body));
+  [...$("cond").children].forEach((b,i)=>b.classList.toggle("on",i===cur.cond));
+  const T=$("ticket");
+  if(cur.part==null){T.innerHTML=`<div class="empty"><strong>Search a part to get a price</strong>Type something like “Polo 2014 headlight” or “1KD engine”, then pick from the list.</div>`;return}
+  const r=calc(),span=r.hi*1.25;
+  T.innerHTML=`<div class="t-cat">${esc(r.p[1])}</div><h2 class="t-name">${esc(r.p[0])}</h2>
+  <div class="t-veh">${esc(vehStr())} · ${COND[cur.cond][0]} condition</div>
+  <div class="t-range">${fmt(r.lo)}<em>–</em>${fmt(r.hi)}</div><div class="t-sub">Typical second-hand market range</div>
+  <div class="scale"><div class="track"></div><div class="band" style="left:${r.lo/span*100}%;width:${(r.hi-r.lo)/span*100}%"></div>
+   <div class="pin buy" style="left:${r.buy/span*100}%"><b>Buy-in</b></div><div class="pin" style="left:${r.mid/span*100}%"><b>Sell</b></div></div>
+  <div class="tiles"><div class="tile g"><span>Trade buy-in — pay up to</span><strong>${fmt(r.buy)}</strong></div>
+   <div class="tile"><span>Market middle</span><strong>${fmt(r.mid)}</strong></div>
+   <div class="tile y"><span>Suggested sell</span><strong>${fmt(r.mid)}</strong></div></div>
+  <div class="chips"><span class="chip">Class <b>${CLASS[r.cl][0]} ×${CLASS[r.cl][1]}</b></span><span class="chip">Body <b>${BODY[cur.body][0]} ×${BODY[cur.body][1]}</b></span>
+   <span class="chip">Condition <b>×${COND[cur.cond][1]}</b></span>${r.ageL?`<span class="chip">Age <b>${r.ageL} ×${r.af}</b></span>`:""}${S.adj?`<span class="chip">Market <b>${S.adj>0?"+":""}${S.adj}%</b></span>`:""}</div>
+  ${fitsHTML()}
+  <div class="acts"><button class="btn" id="btnAdd">Add to quote</button><button class="btn sec" id="btnCopyOne">Copy price</button>
+   <button class="btn sec" id="btnAI" ${S.key?"":"disabled title='Add an API key in Settings'"}>AI second opinion</button></div>
+  <div class="ai" id="aiBox" ${aiTxt?"":"hidden"}>${aiTxt}</div>`;
+  $("btnAdd").onclick=()=>{S.quote.push({name:r.p[0],veh:vehStr(),cond:COND[cur.cond][0],qty:1,price:r.mid});save();renderQ();toast("Added to quote")};
+  $("btnCopyOne").onclick=()=>copy(`${r.p[0]} – ${vehStr()} (${COND[cur.cond][0]}): ${fmt(r.lo)} – ${fmt(r.hi)}`);
+  $("btnAI").onclick=askAI;
+  T.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>applyFit(fits()[+b.dataset.f]));
+  const af=$("btnAIFit");if(af)af.onclick=()=>aiFit(cur.unk,af);
+}
+function fits(){return cur.code?FIT[cur.code][2]:cur.aiFit}
+function fitsHTML(){const f=fits(),m=$("model").value.trim().toLowerCase();
+  if(!f){if(!cur.unk)return"";return S.key?`<div class="fits"><span>“${esc(cur.unk)}” isn't in the fitment list yet.</span><button class="fit" id="btnAIFit">Ask AI which vehicles take ${esc(cur.unk)}</button></div>`
+    :`<div class="fits"><span>“${esc(cur.unk)}” isn't in the fitment list yet — add an API key in Settings to look it up with AI.</span></div>`}
+  return `<div class="fits"><span>${cur.code?`Vehicles that take the <b>${cur.code}</b> (${esc(FIT[cur.code][0])}) — tap to fill in:`:`AI-suggested vehicles for <b>${esc(cur.aiCode)}</b> — double-check fitment:`}</span>${f.map((x,i)=>`<button class="fit${m&&x[1].toLowerCase()===m?" on":""}" data-f="${i}">${esc(x[0]+" "+x[1])}<small>${esc(x[2])}</small></button>`).join("")}</div>`}
+function applyFit(f){if(!f)return;$("make").value=f[0];$("model").value=f[1];cur.body=+f[3]||0;
+  const ys=String(f[2]||"").match(/\d{4}/g)||[],y=+$("year").value,a=+ys[0]||0,b=+ys[1]||NOW;if(a&&(!y||y<a||y>b))$("year").value=Math.round((a+b)/2);
+  aiTxt="";$("msug").hidden=true;render()}
+let mItems=[];
+function showModels(filter){const s=$("msug"),t=filter?$("model").value.trim().toLowerCase():"",f=fits();let head;
+  if(f){head=cur.code?`Vehicles that take the ${cur.code}`:`AI-suggested for ${cur.aiCode} — double-check`;mItems=f.map(x=>({lab:x[0]+" "+x[1],sub:x[2],fit:x}))}
+  else{const k=mkKey($("make").value),mk=MODELS[k];
+    if(!mk){mItems=[];s.innerHTML=`<div class="mhead">Pick a make first — or search an engine code like 1KD to see every vehicle that takes it.</div>`;s.hidden=false;return}
+    const mn=$("make").value.trim();head=`${mn} models`;mItems=mk.map(x=>({lab:x[0],sub:BODY[x[1]][0],fit:[mn,x[0],"",x[1]]}))}
+  const items=mItems.filter(x=>!t||x.lab.toLowerCase().includes(t));mItems=items;
+  if(!items.length){s.hidden=true;return}
+  s.innerHTML=`<div class="mhead">${esc(head)}</div>`+items.map((x,i)=>`<button data-m="${i}"><span>${esc(x.lab)}</span><small>${esc(x.sub)}</small></button>`).join("");s.hidden=false}
+async function aiFit(code,btn){btn.disabled=true;btn.textContent="Looking up "+code+"…";
+  const prompt=`You are an auto parts fitment expert for the South African market. Which vehicles sold in South Africa use the engine or part code "${code}"${cur.part!=null?` (the part being priced is: ${P[cur.part][0]})`:""}?
+Reply with ONLY a JSON array (max 15 items) like [{"make":"Toyota","model":"Hilux 3.0 D-4D","years":"2005–2016","body":"bakkie"}]. body is one of hatch, suv, bakkie, van. If you don't recognise the code, reply [].`;
+  try{const t=await callAI(S.key,prompt),j=JSON.parse(t.slice(t.indexOf("["),t.lastIndexOf("]")+1)),bm={hatch:0,sedan:0,suv:1,bakkie:2,van:3};
+    cur.aiFit=j.map(x=>[String(x.make||""),String(x.model||""),String(x.years||""),bm[String(x.body||"").toLowerCase()]??0]);cur.aiCode=code;
+    if(!cur.aiFit.length){cur.aiFit=null;toast(`AI didn't recognise ${code}`)}render()}
+  catch(e){toast("AI lookup failed: "+(e&&e.message||e));render()}}
+function renderQ(){
+  const b=$("qBody");
+  if(!S.quote.length){b.innerHTML=`<tr><td colspan="5" style="color:var(--muted)">No parts on the quote yet — hit “Add to quote” on a price.</td></tr>`;$("qFoot").innerHTML="";return}
+  b.innerHTML=S.quote.map((q,i)=>`<tr><td>${esc(q.name)}<small>${esc(q.veh)} · ${esc(q.cond)}</small></td>
+   <td class="n"><input class="qty" data-i="${i}" data-k="qty" type="number" min="1" value="${q.qty}"></td>
+   <td class="n"><input class="price" data-i="${i}" data-k="price" type="number" min="0" step="50" value="${q.price}"></td>
+   <td class="n">${fmt(q.qty*q.price)}</td><td class="n"><button class="x" data-del="${i}" aria-label="Remove">✕</button></td></tr>`).join("");
+  const tot=S.quote.reduce((a,q)=>a+q.qty*q.price,0);
+  $("qFoot").innerHTML=`<tr><td colspan="3">Total (${S.quote.length} line${S.quote.length>1?"s":""})</td><td class="n">${fmt(tot)}</td><td></td></tr>`;
+}
+function renderRecent(){$("recent").innerHTML=S.recent.length?S.recent.map((r,i)=>`<button data-r="${i}">${esc(r.label)}</button>`).join(""):`<span class="note">Nothing yet.</span>`}
+
+function pick(i){
+  const qv=$("q").value;cur.code=findCode(qv);cur.unk=cur.code?null:unkCode(qv);if(!cur.unk||cur.unk!==cur.aiCode)cur.aiFit=null;
+  if(cur.code&&!$("make").value)$("make").value=FIT[cur.code][2][0][0];
+  cur.part=i;aiTxt="";$("q").value=P[i][0];$("sug").hidden=true;
+  const label=(cur.code?cur.code+" · ":"")+P[i][0]+($("make").value?" · "+$("make").value:"");
+  S.recent=[{label,i,code:cur.code||cur.unk||"",make:$("make").value,year:$("year").value,model:$("model").value},...S.recent.filter(r=>r.label!==label)].slice(0,10);
+  save();render();renderRecent();
+}
+function showSug(){
+  const q=$("q").value;sniff(q);const c=findCode(q);let res=search(q);hi=0;const s=$("sug");
+  if(c){const pi=P.findIndex(p=>p[0]===FIT[c][1]);res=res.filter(i=>i!==pi);
+    s.innerHTML=`<button data-p="${pi}" class="on"><span><b>${c}</b> · ${esc(FIT[c][0])} engine</span><small>fits ${FIT[c][2].length} models</small></button>`+res.slice(0,6).map(i=>`<button data-p="${i}"><span>${esc(P[i][0])}</span><small>${esc(P[i][1])}</small></button>`).join("");s.hidden=false;return}
+  if(!res.length){s.hidden=!q.trim();const u=unkCode(q);s.innerHTML=u?`<button disabled style="cursor:default"><span>“${esc(u)}” isn't a code I know yet — add the part, e.g. “${esc(u)} alternator”</span></button>`:`<button disabled style="cursor:default"><span>No match in the price book</span><small>try a simpler name</small></button>`;return}
+  s.innerHTML=res.map((i,k)=>`<button data-p="${i}" class="${k?"":"on"}"><span>${esc(P[i][0])}</span><small>${esc(P[i][1])}</small></button>`).join("");s.hidden=false;
+}
+async function askAI(){
+  const r=calc(),box=$("aiBox");box.hidden=false;box.textContent="Asking for a second opinion…";
+  const prompt=`You price second-hand car parts for a South African used-parts dealer (JEG Auto). Today is ${new Date().toDateString()}.
+Part: ${r.p[0]}\nVehicle: ${vehStr()}\nBody: ${BODY[cur.body][0]}\nCondition: ${COND[cur.cond][0]}
+Our rough price book says ${fmt(r.lo)} – ${fmt(r.hi)}.
+Give your own estimate of the typical used price in South Africa (scrapyards, used-spares dealers, Facebook Marketplace / Gumtree). Reply with ONLY JSON: {"low":number,"high":number,"note":"one short sentence on what drives the price"}`;
+  try{const t=await callAI(S.key,prompt);const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+    aiTxt=`AI second opinion: <b>${fmt(+j.low)} – ${fmt(+j.high)}</b> · ${esc(j.note||"")}`;box.innerHTML=aiTxt;
+  }catch(e){box.textContent="AI second opinion failed: "+(e&&e.message||e)}
+}
+function copy(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast("Copied"),()=>copyOld(t));return}copyOld(t)}
+function copyOld(t){const a=document.createElement("textarea");a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();toast(ok?"Copied":"Couldn't copy")}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1600)}
+let sv;function save(){clearTimeout(sv);sv=setTimeout(()=>{try{store.save(JSON.stringify(S))}catch(e){}},300)}
+
+$("body").innerHTML=BODY.map(b=>`<button>${b[0]}</button>`).join("");
+$("cond").innerHTML=COND.map(b=>`<button>${b[0]}</button>`).join("");
+$("body").onclick=e=>{const i=[...$("body").children].indexOf(e.target.closest("button"));if(i>=0){cur.body=i;aiTxt="";render()}};
+$("cond").onclick=e=>{const i=[...$("cond").children].indexOf(e.target.closest("button"));if(i>=0){cur.cond=i;aiTxt="";render()}};
+$("q").oninput=showSug;$("q").onfocus=()=>{if($("q").value)showSug()};
+$("q").onkeydown=e=>{const bs=[...$("sug").querySelectorAll("button[data-p]")];if(!bs.length)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();hi=(hi+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length;bs.forEach((b,k)=>b.classList.toggle("on",k===hi))}
+  else if(e.key==="Enter"){pick(+bs[hi].dataset.p)}else if(e.key==="Escape")$("sug").hidden=true};
+$("sug").onmousedown=e=>{const b=e.target.closest("button[data-p]");if(b){e.preventDefault();pick(+b.dataset.p)}};
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("sug").hidden=true;if(!e.target.closest(".mw"))$("msug").hidden=true});
+["make","year"].forEach(id=>$(id).oninput=()=>{aiTxt="";render()});
+$("model").oninput=()=>{aiTxt="";render();showModels(true)};$("model").onfocus=()=>showModels(false);
+$("model").onkeydown=e=>{if(e.key==="Escape")$("msug").hidden=true;if(e.key==="Enter")$("msug").hidden=true};
+$("msug").onmousedown=e=>{const b=e.target.closest("[data-m]");if(b){e.preventDefault();applyFit(mItems[+b.dataset.m].fit)}};
+$("qBody").oninput=e=>{const d=e.target.dataset;if(d.k){S.quote[+d.i][d.k]=Math.max(d.k==="qty"?1:0,+e.target.value||0);save();
+  const tot=S.quote.reduce((a,q)=>a+q.qty*q.price,0);e.target.closest("tr").cells[3].textContent=fmt(S.quote[+d.i].qty*S.quote[+d.i].price);$("qFoot").rows[0].cells[1].textContent=fmt(tot)}};
+$("qBody").onclick=e=>{const d=e.target.closest("[data-del]");if(d){S.quote.splice(+d.dataset.del,1);save();renderQ()}};
+$("btnClear").onclick=()=>{S.quote=[];save();renderQ()};
+$("btnCopyQuote").onclick=()=>{if(!S.quote.length)return toast("Quote is empty");
+  const tot=S.quote.reduce((a,q)=>a+q.qty*q.price,0);
+  const txt=`*Used parts quote*\n\n${S.quote.map(q=>`• ${q.qty>1?q.qty+"× ":""}${q.name} – ${q.veh} (${q.cond}): ${fmt(q.qty*q.price)}`).join("\n")}\n\n*Total: ${fmt(tot)}*\n${S.foot}`;
+  if(window.AndroidShare){AndroidShare.share(txt);return}if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({text:txt}).catch(()=>{});return}copy(txt)};
+$("recent").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=S.recent[+b.dataset.r];$("q").value=r.code||"";$("make").value=r.make||"";$("year").value=r.year||"";$("model").value=r.model||"";pick(r.i)};
+const set=()=>{$("oAdj").textContent=(S.adj>0?"+":"")+S.adj+"%";$("oBuy").textContent=S.buy+"%"};
+$("btnSettings").onclick=()=>{$("sAdj").value=S.adj;$("sBuy").value=S.buy;$("sFoot").value=S.foot;$("sKey").value=S.key;set();$("modal").hidden=false};
+$("sAdj").oninput=e=>{S.adj=+e.target.value;set();render()};$("sBuy").oninput=e=>{S.buy=+e.target.value;set();render()};
+$("sDone").onclick=()=>{S.foot=$("sFoot").value;S.key=$("sKey").value.trim();save();$("modal").hidden=true;render()};
+$("modal").onclick=e=>{if(e.target.id==="modal")$("sDone").click()};
+
+(async()=>{try{const j=await store.load();S={...S,...j}}catch(e){}render();renderQ();renderRecent()})();
+render();renderQ();renderRecent();if(!matchMedia("(pointer:coarse)").matches)$("q").focus();
+}
+</script>
+</body>
+</html>
