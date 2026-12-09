@@ -1,0 +1,848 @@
+name,category,low,high,aliases
+Engine – small petrol (1.0–1.6),Engines & drivetrain,12000,22000,motor engine 1.0 1.2 1.3 1.4 1.5 1.6 petrol z14xep 1zr
+Engine – petrol (1.8–2.5),Engines & drivetrain,18000,35000,motor engine 1.8 2.0 2.2 2.4 2.5 2.7 petrol 2tr 1tr 2zr
+Engine – turbo petrol (TSI/TFSI/EcoBoost),Engines & drivetrain,22000,45000,motor engine turbo tsi tfsi ecoboost gti cax cbz
+Engine – diesel (1.5–2.5),Engines & drivetrain,25000,50000,motor engine diesel tdi crdi dci gd-6 d4d 2.4 2kd 2gd wl p4at yd25 d4cb 4ja1 n47 om651
+Engine – diesel bakkie (2.7–3.2),Engines & drivetrain,45000,75000,motor engine diesel 1kd 3.0 d4d 2.8 gd6 3.2 tdci ranger hilux d-4d 1gd we p5at 4jj1 om642
+Engine – V6 / V8 petrol,Engines & drivetrain,40000,80000,motor engine v6 v8 1gr 4.0 vr6 bub
+Cylinder head,Engines & drivetrain,3500,8000,head top
+Turbocharger,Engines & drivetrain,4000,9000,turbo
+Gearbox – manual,Engines & drivetrain,6000,14000,gearbox manual transmission box
+Gearbox – automatic,Engines & drivetrain,10000,25000,gearbox auto automatic transmission box
+Gearbox – DSG / dual-clutch,Engines & drivetrain,15000,35000,dsg dual clutch s-tronic gearbox
+Differential,Engines & drivetrain,4000,9000,diff
+Transfer case,Engines & drivetrain,6000,14000,transfer box 4x4
+Prop shaft,Engines & drivetrain,1500,3500,propshaft drive shaft
+CV joint / driveshaft,Engines & drivetrain,600,1500,cv shaft axle half shaft
+Starter motor,Electrical,800,1800,starter
+Alternator,Electrical,900,2200,alt dynamo
+ECU / engine computer,Electrical,1500,4500,ecu computer brain module
+Body control module (BCM),Electrical,1200,3500,bcm module
+Instrument cluster,Electrical,900,2500,cluster speedo dash clocks
+Radio / head unit (OEM),Electrical,600,2000,radio head unit
+Infotainment screen,Electrical,2000,6000,screen display navigation sat nav
+Window motor / regulator,Electrical,350,800,window regulator winder
+Door lock actuator,Electrical,250,600,central locking lock
+Ignition barrel & key,Electrical,500,1400,ignition key barrel
+Wiper motor,Electrical,400,900,wiper
+Blower / heater fan motor,Electrical,400,900,blower fan heater
+Airbag – driver,Electrical,1000,2500,airbag srs
+Airflow / MAF sensor,Electrical,400,1000,maf sensor
+Oxygen / lambda sensor,Electrical,250,700,o2 lambda sensor
+Reverse camera,Electrical,400,1200,camera
+Radiator,Cooling & AC,700,1800,radiator rad
+Radiator fan,Cooling & AC,600,1500,fan cooling
+Intercooler,Cooling & AC,900,2200,intercooler
+Water pump,Cooling & AC,400,900,water pump
+Aircon compressor,Cooling & AC,1500,3800,aircon ac compressor
+Aircon condenser,Cooling & AC,600,1400,condenser ac
+Fuel pump,Fuel & exhaust,600,1500,fuel pump
+Fuel injector (each),Fuel & exhaust,400,1200,injector
+Throttle body,Fuel & exhaust,700,1800,throttle
+Intake manifold,Fuel & exhaust,600,1500,inlet manifold
+Exhaust manifold,Fuel & exhaust,600,1400,extractor manifold
+Catalytic converter,Fuel & exhaust,1500,4000,cat converter
+DPF (diesel particulate filter),Fuel & exhaust,3000,8000,dpf
+Exhaust back box / silencer,Fuel & exhaust,500,1200,silencer muffler exhaust
+Power steering pump,Steering & suspension,700,1600,steering pump
+Steering rack,Steering & suspension,1500,4000,rack
+Shock absorber (each),Steering & suspension,300,700,shock strut
+Coil spring (each),Steering & suspension,200,450,spring
+Control arm,Steering & suspension,350,800,wishbone a-arm
+Hub / steering knuckle,Steering & suspension,600,1400,hub knuckle stub
+Rear axle,Steering & suspension,2500,6000,axle beam
+Leaf springs (pair),Steering & suspension,1200,2800,leaf spring
+Brake caliper,Brakes,400,1000,caliper
+ABS pump / module,Brakes,1500,4000,abs
+Bonnet,Body panels,1500,3500,hood bonnet
+Front bumper,Body panels,1200,3000,bumper front
+Rear bumper,Body panels,1000,2800,bumper rear
+Front fender / wing,Body panels,700,1600,fender wing
+Door – complete,Body panels,1800,4000,door
+Door shell,Body panels,1000,2200,door shell
+Boot lid / tailgate,Body panels,1500,3800,boot tailgate hatch
+Grille,Body panels,400,1200,grill
+Front cut / nose cut,Body panels,8000,20000,nose cut front cut
+Rear cut,Body panels,6000,15000,back cut
+Radiator support / panel,Body panels,600,1500,radiator support slam panel
+Load bin (bakkie),Body panels,5000,12000,bin load box bakkie
+Canopy (bakkie),Body panels,4000,10000,canopy
+Side mirror – electric,Glass & mirrors,600,1500,mirror wing mirror
+Side mirror – manual,Glass & mirrors,300,700,mirror manual
+Windscreen,Glass & mirrors,900,2200,windscreen windshield
+Rear windscreen,Glass & mirrors,600,1500,rear glass back window
+Door glass,Glass & mirrors,300,700,window glass
+Headlight – halogen,Lights,700,1600,headlight head lamp
+Headlight – xenon / LED,Lights,2500,7000,headlight xenon led hid matrix
+Tail light,Lights,400,1100,tail light lamp taillight
+Fog light,Lights,200,500,fog
+Mag wheel (single),Wheels,800,2000,mag rim alloy wheel
+Mag wheels + tyres (set of 4),Wheels,4000,9000,mags set tyres rims
+Steel rim (single),Wheels,200,450,steel rim
+Front seats (pair),Interior,2000,5000,seats front
+Rear seat,Interior,1200,3000,seat back rear
+Dashboard,Interior,1500,4000,dash
+Steering wheel,Interior,500,1500,steering wheel
+Door card / panel,Interior,300,700,door card trim
+Centre console,Interior,400,1200,console
+Seatbelt,Interior,300,700,belt
+"Headlight globe / bulb (H4, H7, H1)",Lights,60,180,globe bulb lamp h4 h7 h1 h11 h3 headlight globe
+"Xenon / HID globe (D1S, D2S, D3S)",Lights,250,700,xenon globe hid bulb d1s d2s d3s d4s
+LED headlight bulb,Lights,150,450,led globe bulb conversion
+Brake / tail light globe,Lights,20,60,globe bulb brake stop tail 21w
+Indicator globe,Lights,15,50,indicator bulb globe amber
+Xenon ballast / igniter,Lights,500,1500,ballast igniter xenon control unit
+Headlight levelling motor,Lights,250,600,levelling motor leveling adjuster
+Headlight lens / cover,Lights,200,600,headlight lens cover glass
+Daytime running light (DRL),Lights,300,900,drl daytime running
+Front indicator lamp,Lights,200,500,indicator corner lamp
+Side repeater indicator,Lights,100,300,side repeater indicator fender light
+Number plate light,Lights,80,200,number plate licence plate light
+Interior / dome light,Lights,100,300,dome light interior light map light
+Third brake light,Lights,150,400,third brake light high stop
+Fuse box,Electrical,400,1200,fuse box fusebox
+Relay,Electrical,50,150,relay
+Indicator / wiper stalk,Electrical,300,800,stalk combination switch indicator wiper switch
+Clock spring (airbag spiral),Electrical,400,1000,clockspring spiral cable squib
+Window switch,Electrical,150,450,window switch master switch
+Mirror switch,Electrical,100,300,mirror switch
+Headlight switch,Electrical,150,400,light switch headlight switch
+Hazard switch,Electrical,80,250,hazard switch
+Ignition coil,Electrical,200,600,coil pack ignition coil
+Glow plug (each),Electrical,80,200,glow plug
+Crank position sensor,Electrical,200,500,crank sensor crankshaft ckp
+Cam position sensor,Electrical,200,500,cam sensor camshaft cmp
+ABS / wheel speed sensor,Electrical,200,500,abs sensor wheel speed sensor
+Coolant temperature sensor,Electrical,100,300,temp sensor coolant sensor
+MAP / boost sensor,Electrical,250,600,map sensor boost sensor pressure sensor
+Knock sensor,Electrical,150,400,knock sensor
+Parking sensor (each),Electrical,150,400,parking sensor pdc
+Accelerator pedal,Electrical,400,1000,throttle pedal accelerator pedal
+Wiring harness – engine,Electrical,1500,4000,wiring harness loom engine
+Wiring harness – body / dash,Electrical,1000,3000,wiring harness loom body dash
+Horn,Electrical,80,200,horn hooter
+Speaker (each),Electrical,80,300,speaker tweeter
+Key / remote fob (unprogrammed),Electrical,300,900,key fob remote smart key
+Immobiliser module,Electrical,500,1500,immobiliser immobilizer
+Battery (used),Electrical,300,700,battery
+Heater / aircon control panel,Electrical,300,900,climate control aircon controls heater controls
+EGR valve,Engines & drivetrain,500,1500,egr valve
+VVT solenoid,Engines & drivetrain,200,600,vvt solenoid vanos oil control valve
+Oil pump,Engines & drivetrain,400,1000,oil pump
+Oil cooler,Engines & drivetrain,300,800,oil cooler
+Sump / oil pan,Engines & drivetrain,300,900,sump oil pan
+Valve / rocker cover,Engines & drivetrain,300,900,valve cover rocker cover tappet cover
+Timing cover,Engines & drivetrain,300,800,timing cover
+Flywheel,Engines & drivetrain,600,1500,flywheel
+Dual-mass flywheel,Engines & drivetrain,1500,3500,dmf dual mass flywheel
+Crank pulley,Engines & drivetrain,200,600,crank pulley harmonic balancer
+Belt tensioner,Engines & drivetrain,200,500,tensioner idler pulley
+Engine mount,Engines & drivetrain,200,600,engine mount mounting
+Gearbox mount,Engines & drivetrain,150,450,gearbox mount transmission mount
+Gear lever / shifter,Engines & drivetrain,300,900,gear lever shifter linkage
+Gear selector cables,Engines & drivetrain,200,600,gear cables selector cable
+Clutch master / slave cylinder,Engines & drivetrain,200,600,clutch master slave cylinder
+Vacuum pump,Engines & drivetrain,400,1000,vacuum pump
+Diesel injection pump,Fuel & exhaust,3000,9000,diesel pump injection pump high pressure pump hp pump
+Common rail,Fuel & exhaust,800,2000,common rail fuel rail
+Fuel tank,Fuel & exhaust,800,2000,fuel tank petrol tank
+Fuel cap / flap,Fuel & exhaust,80,250,fuel cap fuel flap petrol flap
+Air filter box,Fuel & exhaust,250,700,airbox air filter box air cleaner
+Exhaust pipe section,Fuel & exhaust,200,600,exhaust pipe
+Exhaust flex pipe,Fuel & exhaust,200,500,flex pipe
+Thermostat housing,Cooling & AC,150,400,thermostat housing
+Coolant expansion tank,Cooling & AC,150,400,expansion tank coolant tank reservoir
+Heater core,Cooling & AC,400,900,heater core heater matrix
+Aircon evaporator,Cooling & AC,500,1200,evaporator
+Aircon pipes,Cooling & AC,200,600,aircon pipe ac hose
+Radiator hose,Cooling & AC,80,200,radiator hose pipe
+Washer bottle & pump,Cooling & AC,150,400,washer bottle washer pump windscreen washer
+Brake booster & master cylinder,Brakes,600,1500,brake booster master cylinder servo
+Brake drum,Brakes,150,400,drum
+Handbrake lever,Brakes,200,500,handbrake hand brake
+Tie rod end,Steering & suspension,100,300,tie rod track rod
+Stabiliser link,Steering & suspension,80,200,stabiliser link sway bar link drop link
+Sway bar,Steering & suspension,300,800,sway bar anti roll bar stabiliser bar
+Torsion bar,Steering & suspension,400,1000,torsion bar
+Rear wheel hub / bearing,Steering & suspension,300,800,wheel bearing hub
+Strut mount,Steering & suspension,100,300,strut mount top mount
+Subframe,Steering & suspension,1000,2500,subframe cradle crossmember
+Door handle – outside,Body panels,150,450,door handle outer
+Door handle – inside,Interior,80,250,inner door handle
+Door lock / latch,Body panels,250,650,door lock latch mechanism
+Door hinge,Body panels,150,400,hinge
+Bonnet catch / latch,Body panels,150,400,bonnet catch latch release
+Bumper bracket,Body panels,80,250,bumper bracket clip
+Bumper reinforcement,Body panels,400,1000,crash bar bumper beam reinforcement
+Wheel arch liner,Body panels,150,400,arch liner fender liner splash guard
+Mudflap,Body panels,50,150,mudflap mud flap
+Badge / emblem,Body panels,50,200,badge emblem logo
+Wiper arm,Body panels,100,300,wiper arm
+Spoiler,Body panels,400,1500,spoiler wing
+Roof rails,Body panels,600,1800,roof rails roof racks
+Tow bar,Body panels,800,2000,tow bar towbar tow hitch
+Nudge bar / bull bar,Body panels,1200,3500,nudge bar bull bar
+Side steps,Body panels,1000,2500,side steps running boards
+Sunroof glass,Glass & mirrors,800,2000,sunroof
+Quarter glass,Glass & mirrors,200,600,quarter glass quarter window
+Mirror glass,Glass & mirrors,80,250,mirror glass
+Mirror cover,Glass & mirrors,100,300,mirror cover cap
+Rear-view mirror,Interior,150,450,rear view mirror inside mirror
+Front seat (single),Interior,800,2200,seat driver seat passenger seat
+Sun visor,Interior,80,250,sun visor
+Glove box,Interior,200,600,glovebox cubby
+Armrest,Interior,150,500,armrest
+Parcel shelf,Interior,150,450,parcel shelf
+Headlining,Interior,300,800,headlining roof lining
+Carpet,Interior,400,1000,carpet
+Floor mats (set),Interior,150,500,floor mats
+Pedal box,Interior,300,800,pedals pedal box
+"Tyre (used, each)",Wheels,300,900,tyre tire
+Spare wheel (complete),Wheels,500,1200,spare wheel spare tyre
+Hub cap / wheel cover,Wheels,50,200,hubcap wheel cover
+Jack & wheel spanner,Wheels,150,400,jack spanner tools
+"Short block (block, crank, pistons)",Engine parts,9000,22000,short motor block
+Long block (short block + head),Engine parts,15000,32000,long motor
+Engine block (bare),Engine parts,4000,10000,block bare casting
+Crankshaft,Engine parts,2000,5500,crank
+Camshaft,Engine parts,900,2500,cam shaft
+Conrod (each),Engine parts,300,900,con rod connecting rod
+Pistons (set),Engine parts,1200,3500,piston set
+Piston (each),Engine parts,300,900,piston
+Piston rings (set),Engine parts,400,1200,rings ring set
+Main & big-end bearings (set),Engine parts,400,1100,bearings shells
+Valves (set),Engine parts,600,1800,inlet exhaust valves
+Valve springs (set),Engine parts,300,900,springs valve
+Lifters / tappets (set),Engine parts,500,1500,hydraulic lifters tappets buckets
+Rocker arms (set),Engine parts,600,1600,rockers rocker
+Rocker shaft,Engine parts,400,1000,rocker shaft
+Timing chain kit,Engine parts,1200,3500,timing chain guides tensioner
+Timing belt kit,Engine parts,900,2500,cambelt timing belt idler
+Timing chain guide,Engine parts,150,450,chain guide rail
+Timing chain tensioner,Engine parts,200,600,chain tensioner
+Timing sprocket / gear,Engine parts,200,700,cam gear crank gear sprocket
+Balance shaft,Engine parts,600,1800,balancer shaft
+Head gasket,Engine parts,300,900,cylinder head gasket
+Engine gasket set (full),Engine parts,800,2500,gasket kit overhaul
+Valve cover gasket,Engine parts,100,300,rocker cover gasket tappet cover gasket
+Sump gasket,Engine parts,80,250,oil pan gasket
+Oil pickup pipe,Engine parts,150,450,oil strainer pickup
+Oil dipstick & tube,Engine parts,100,350,dip stick dipstick
+Oil filler cap,Engine parts,50,180,oil cap filler lid
+Oil filter housing,Engine parts,300,900,oil filter housing
+Oil pressure switch / sender,Engine parts,80,250,oil pressure sensor switch sender
+Oil level sensor,Engine parts,150,450,oil level
+Sump plug & washer,Engine parts,30,120,drain plug
+Engine cover (top plastic cover),Engine parts,250,900,engine cover beauty cover top cover plastic cover engine lid
+Engine cover clips / grommets,Engine parts,30,120,cover rubbers grommet
+PCV / breather valve,Engine parts,80,300,breather pcv crankcase
+Breather hose,Engine parts,50,200,breather pipe crankcase hose
+Oil separator / catch can,Engine parts,300,900,catch can separator
+Turbo actuator,Engine parts,600,2000,turbo actuator vnt vgt solenoid
+Turbo oil feed / return pipe,Engine parts,150,450,turbo oil line pipe
+Intercooler pipe / boost hose,Engine parts,200,700,boost hose intercooler hose turbo hose pipe
+Intake hose / air intake pipe,Engine parts,150,500,intake pipe air hose induction
+Air filter box lid,Engine parts,120,400,airbox lid cover
+Intake resonator,Engine parts,120,400,resonator box
+Throttle position sensor,Engine parts,200,600,tps
+Idle control valve,Engine parts,250,700,iac idle valve
+Intake flap / swirl actuator,Engine parts,400,1200,swirl flap throttle flap actuator
+EGR cooler,Engine parts,800,2500,egr cooler
+EGR pipe,Engine parts,150,500,egr tube pipe
+Glow plug relay / controller,Engine parts,250,800,glow plug timer relay
+Injector driver (EDU),Engine parts,1200,3500,edu injector driver box 1kd 2kd
+Engine bracket,Engine parts,150,500,engine bracket mounting bracket
+Alternator bracket,Engine parts,150,450,alt bracket
+Aircon compressor bracket,Engine parts,150,500,ac bracket
+Idler pulley,Engine parts,120,400,idler
+Fan belt / serpentine belt,Engine parts,120,400,v belt serpentine belt fan belt aux belt
+Engine harness plug / connector,Engine parts,50,200,plug connector pigtail
+"Clutch kit (plate, disc, bearing)",Engines & drivetrain,1500,4000,clutch kit pressure plate
+Clutch pressure plate,Engines & drivetrain,600,1600,pressure plate
+Clutch disc / plate,Engines & drivetrain,500,1400,clutch plate friction disc
+Release / thrust bearing,Engines & drivetrain,200,600,thrust bearing release bearing
+Clutch fork,Engines & drivetrain,150,400,clutch fork
+Concentric slave cylinder,Engines & drivetrain,400,1200,csc slave
+Clutch hose / pipe,Engines & drivetrain,100,300,clutch line
+Clutch pedal,Engines & drivetrain,200,600,clutch pedal
+Gearbox bellhousing,Engines & drivetrain,600,1800,bell housing
+Gearbox tail housing,Engines & drivetrain,400,1200,tail housing extension
+Gear shifter tower / top cover,Engines & drivetrain,300,900,shifter housing
+Gear knob,Engines & drivetrain,80,300,gear knob
+Gear lever boot / gaiter,Engines & drivetrain,80,300,gear boot gaiter
+Transfer case shift lever,Engines & drivetrain,200,600,4x4 lever transfer lever
+Transfer case actuator / motor,Engines & drivetrain,800,2500,4wd actuator transfer motor
+4x4 selector switch,Engines & drivetrain,200,700,4wd switch dial 4h 4l
+Diff lock switch,Engines & drivetrain,150,500,diff lock button
+Diff lock actuator,Engines & drivetrain,800,2200,diff lock motor actuator
+Free-wheel hubs (pair),Engines & drivetrain,800,2200,free wheel hubs manual hubs
+Front differential (4x4),Engines & drivetrain,4000,9000,front diff
+Rear differential (bakkie),Engines & drivetrain,4000,10000,rear diff bakkie diff
+Crown wheel & pinion,Engines & drivetrain,2500,6000,crownwheel pinion ratio
+Diff centre / LSD carrier,Engines & drivetrain,1500,4500,diff centre lsd carrier
+Rear axle shaft / half shaft,Engines & drivetrain,600,1600,half shaft axle shaft
+CV boot,Engines & drivetrain,80,250,cv boot
+Prop shaft centre bearing,Engines & drivetrain,250,700,centre bearing carrier bearing
+Universal joint (UJ),Engines & drivetrain,100,350,uj universal
+Diff cover,Engines & drivetrain,150,450,diff cover
+Diff breather,Engines & drivetrain,30,120,breather
+Torque converter,Engines & drivetrain,1500,4000,torque converter
+Auto gearbox valve body,Engines & drivetrain,1500,4500,valve body mechatronic
+Auto gearbox solenoid / TCU pack,Engines & drivetrain,800,2500,solenoid pack
+Gearbox oil cooler lines,Engines & drivetrain,200,600,transmission lines
+Speed sensor (VSS),Engines & drivetrain,150,450,vehicle speed sensor speedo sensor
+Reverse light switch,Engines & drivetrain,80,250,reverse switch
+Neutral / inhibitor switch,Engines & drivetrain,150,450,inhibitor switch neutral switch
+Auto shifter assembly,Engines & drivetrain,600,1800,auto selector gear selector auto lever
+Brake pads (front set),Brakes,250,700,pads
+Brake shoes (rear set),Brakes,250,650,shoes
+Brake disc (each),Brakes,300,900,rotor disc
+Brake discs (pair),Brakes,600,1700,rotors discs
+Wheel cylinder,Brakes,100,300,wheel cylinder
+Brake hose (each),Brakes,80,250,brake hose flexi
+Brake pipe,Brakes,60,200,brake line
+Load-sensing valve (LSPV),Brakes,300,900,load sensing valve lspv proportioning valve
+Handbrake cable,Brakes,150,450,hand brake cable
+Handbrake shoe kit,Brakes,200,600,park brake shoes
+Brake pedal,Brakes,200,600,brake pedal
+Brake light switch,Brakes,60,200,stop light switch
+Brake fluid reservoir,Brakes,100,300,brake reservoir
+Brake backing plate,Brakes,150,400,backing plate dust shield
+Caliper carrier / bracket,Brakes,150,450,carrier bracket
+ABS ring / tone ring,Brakes,80,250,reluctor ring
+Brake vacuum hose,Brakes,50,200,booster hose
+Drum brake adjuster kit,Brakes,100,300,self adjuster hardware kit springs
+Upper control arm,Steering & suspension,400,1000,upper wishbone top arm
+Lower control arm,Steering & suspension,450,1200,lower wishbone bottom arm
+Ball joint (each),Steering & suspension,150,450,balljoint
+Control arm bushes (set),Steering & suspension,200,600,bushes bushings
+Leaf spring (single),Steering & suspension,700,1600,leaf spring
+Leaf spring shackle,Steering & suspension,100,300,shackle
+U-bolts (set),Steering & suspension,100,300,u bolts spring clamps
+Spring hanger,Steering & suspension,150,450,hanger
+Leaf spring bushes,Steering & suspension,100,300,spring bush
+Bump stop,Steering & suspension,50,200,bumpstop
+Helper leaf / add-a-leaf,Steering & suspension,300,900,helper spring
+Front strut assembly,Steering & suspension,500,1400,strut complete
+Shock absorber mount,Steering & suspension,80,300,shock mount
+Idler arm,Steering & suspension,200,600,idler arm
+Pitman arm,Steering & suspension,200,600,drop arm
+Drag link / centre link,Steering & suspension,300,900,drag link centre link
+Steering box,Steering & suspension,1500,4000,steering box recirculating
+Steering column,Steering & suspension,800,2200,column
+Steering shaft / UJ,Steering & suspension,300,900,steering shaft intermediate
+Power steering reservoir,Steering & suspension,100,300,ps bottle reservoir
+Power steering hose,Steering & suspension,150,500,ps pipe hose
+Electric power steering motor / module,Steering & suspension,1500,4500,eps motor
+Steering damper,Steering & suspension,300,800,steering stabiliser
+Stub axle,Steering & suspension,400,1100,stub axle
+Front wheel bearing / hub (4x4),Steering & suspension,500,1400,front hub bearing
+Hub nut,Steering & suspension,30,120,axle nut
+Wheel studs (set),Steering & suspension,80,300,studs
+Sway bar bushes,Steering & suspension,50,200,stabiliser bush
+Panhard rod,Steering & suspension,400,1100,track bar
+Trailing arm,Steering & suspension,400,1100,trailing arm radius arm
+Front crossmember,Steering & suspension,800,2200,crossmember
+Chassis / frame (complete),Steering & suspension,8000,20000,chassis frame rails
+Chassis section / rail,Steering & suspension,2000,6000,chassis rail section
+Body / cab mounts (set),Steering & suspension,300,900,cab mounts body mounts rubbers
+Lift kit,Steering & suspension,4000,12000,suspension lift kit raise
+Fuse box cover (engine bay),Electrical,80,350,fuse box cover fusebox cover fuse lid fuse box lid relay box cover fuse cover cap engine bay fuse
+Fuse (each / pack),Electrical,10,80,fuses blade fuse
+Battery clamp / hold-down,Electrical,50,200,battery bracket hold down
+Battery tray,Electrical,100,350,battery base tray
+Battery terminal (each),Electrical,20,80,battery clamp terminal post
+Battery terminal cover,Electrical,20,80,terminal cap cover positive cover
+Battery cable (+ / −),Electrical,100,350,positive cable earth cable negative lead
+Earth strap,Electrical,50,150,ground strap
+Starter solenoid,Electrical,150,450,solenoid
+Alternator regulator,Electrical,150,400,voltage regulator
+Cigarette lighter / 12V socket,Electrical,50,180,lighter socket power outlet
+USB port,Electrical,80,300,usb socket
+Clock,Electrical,100,350,dash clock
+Central locking module,Electrical,300,900,central locking box
+Alarm module / siren,Electrical,300,900,alarm siren
+Key fob shell / case,Electrical,80,250,key case shell housing
+Key blank,Electrical,50,200,key blade uncut key
+Steering lock (ELV),Electrical,500,1500,steering lock
+Steering wheel control buttons,Electrical,200,700,multifunction buttons
+Cruise control switch,Electrical,150,500,cruise stalk
+Mirror motor,Electrical,150,450,mirror actuator
+Seat heater element,Electrical,150,450,seat warmer
+Electric seat motor,Electrical,300,900,seat motor
+Door courtesy switch,Electrical,30,120,door switch jamb switch
+Tailgate lock actuator,Electrical,250,700,tailgate actuator
+Fuel flap actuator,Electrical,150,450,fuel door actuator
+Parking sensor module,Electrical,300,900,pdc module
+Radio aerial / antenna,Electrical,80,300,aerial antenna
+Aerial base,Electrical,50,200,antenna base
+Amplifier,Electrical,400,1500,amp
+Subwoofer,Electrical,300,1200,sub woofer
+Tweeter (each),Electrical,50,200,tweeter
+Rain / light sensor,Electrical,300,900,rain sensor
+Airbag – passenger,Electrical,900,2200,airbag passenger
+Airbag – curtain / side,Electrical,800,2000,curtain airbag seat airbag
+Airbag control module (SRS),Electrical,800,2500,srs module airbag ecu
+Seatbelt pretensioner,Electrical,400,1100,pretensioner
+Crash / impact sensor,Electrical,200,600,impact sensor
+Steering angle sensor,Electrical,400,1100,sas
+Tyre pressure sensor (TPMS),Electrical,200,600,tpms
+Oil temperature sensor,Electrical,100,300,oil temp sensor
+Intake air temperature sensor,Electrical,100,300,iat sensor
+Exhaust temperature sensor (EGT),Electrical,200,600,egt sensor
+DPF pressure sensor,Electrical,300,900,differential pressure sensor
+NOx sensor,Electrical,1000,3500,nox
+Fuel rail pressure sensor,Electrical,300,900,rail sensor
+Fuel level sender,Electrical,250,700,fuel sender float gauge sender
+Indicator flasher relay,Electrical,50,150,flasher unit
+Trailer socket (7-pin),Electrical,80,250,towbar plug trailer plug
+Trailer wiring harness,Electrical,300,900,tow harness
+Wiring harness – door,Electrical,300,900,door loom
+Wiring harness – chassis / tail light,Electrical,400,1200,rear loom chassis loom
+Headlight plug / pigtail,Electrical,30,120,headlight connector
+Transmission control unit (TCU),Electrical,1200,3500,tcu gearbox computer
+4WD control module,Electrical,800,2500,transfer case module
+ABS control unit,Electrical,1200,3500,abs ecu
+Keyless entry module,Electrical,500,1500,smart key module
+Power steering control module,Electrical,800,2500,eps module
+Diesel fuel heater,Electrical,200,600,fuel heater
+Spotlight wiring kit,Electrical,150,450,spotlight loom relay kit
+Fuse box cover – interior / dash,Electrical,60,250,dash fuse cover fuse panel cover interior fuse lid kick panel fuse
+Blend door actuator,Cooling & AC,200,600,flap motor heater actuator
+Heater valve,Cooling & AC,150,450,heater tap
+Heater box / HVAC housing,Cooling & AC,800,2200,heater housing
+Blower resistor,Cooling & AC,100,350,fan resistor
+AC receiver drier,Cooling & AC,150,450,drier
+AC expansion valve,Cooling & AC,200,600,expansion valve
+AC pressure switch,Cooling & AC,100,300,pressure switch
+AC compressor clutch,Cooling & AC,400,1100,compressor clutch
+Viscous fan clutch,Cooling & AC,400,1100,fan clutch viscous
+Fan blade,Cooling & AC,150,450,fan blade
+Fan shroud,Cooling & AC,200,600,fan cowl shroud
+Water pump pulley,Cooling & AC,100,300,pump pulley
+Thermostat,Cooling & AC,100,350,thermostat
+Coolant pipe (metal),Cooling & AC,100,350,water pipe
+Heater hoses,Cooling & AC,80,250,heater pipe
+Radiator cap,Cooling & AC,40,150,rad cap
+Expansion tank cap,Cooling & AC,40,150,reservoir cap
+Coolant level sensor,Cooling & AC,80,250,level sensor
+Radiator mount rubbers,Cooling & AC,30,120,radiator rubbers
+Intercooler hose,Cooling & AC,150,450,intercooler hose
+Transmission oil cooler,Cooling & AC,300,900,gearbox cooler
+Fuel filter housing,Fuel & exhaust,200,600,filter housing
+Fuel lift / primer pump,Fuel & exhaust,150,450,hand primer lift pump
+Fuel tank strap,Fuel & exhaust,80,250,tank strap
+Fuel filler neck,Fuel & exhaust,250,700,filler pipe
+Fuel lines,Fuel & exhaust,100,350,fuel pipe
+Fuel flap release cable,Fuel & exhaust,50,200,fuel cable
+Fuel pressure regulator / SCV,Fuel & exhaust,300,900,scv suction control valve regulator
+High-pressure fuel pipe,Fuel & exhaust,150,450,injector pipe
+Injector leak-off / return pipe,Fuel & exhaust,50,200,return line
+Long-range fuel tank,Fuel & exhaust,3000,8000,long range tank auxiliary tank
+Exhaust heat shield,Fuel & exhaust,80,300,heat shield
+Exhaust hanger rubber,Fuel & exhaust,20,80,exhaust rubber
+Exhaust tailpipe / tip,Fuel & exhaust,80,300,tailpipe tip
+Exhaust gasket,Fuel & exhaust,30,120,manifold gasket
+Downpipe / front pipe,Fuel & exhaust,400,1200,downpipe front pipe
+Centre muffler / resonator,Fuel & exhaust,300,900,centre box
+Exhaust clamp,Fuel & exhaust,30,120,clamp
+DPF pressure pipes,Fuel & exhaust,100,300,dpf pipes
+AdBlue tank / pump,Fuel & exhaust,1500,4500,adblue def tank
+AdBlue injector,Fuel & exhaust,800,2500,adblue doser
+AdBlue cap,Fuel & exhaust,50,150,def cap
+Snorkel,Fuel & exhaust,1200,3500,snorkel
+Fender flare / wheel arch flare,Body panels,200,700,flare arch flare
+Wheel arch trim,Body panels,100,350,arch trim
+Bumper lip / spoiler,Body panels,150,500,lip
+Bumper end cap,Body panels,100,350,end cap
+Bumper chrome strip,Body panels,100,400,chrome strip
+Rear step bumper (bakkie),Body panels,1200,3500,step bumper rear bumper bakkie
+Lower bumper grille,Body panels,100,350,lower grille
+Bonnet hinge,Body panels,150,450,hood hinge
+Bonnet strut / gas strut,Body panels,100,300,gas strut
+Bonnet stay rod,Body panels,40,150,prop rod
+Bonnet insulation,Body panels,100,350,bonnet lining
+Bonnet scoop,Body panels,300,900,scoop
+Bonnet release cable,Body panels,80,250,bonnet cable
+Bonnet release handle,Body panels,50,150,bonnet lever
+Bonnet guard / bug deflector,Body panels,300,900,bug deflector bonnet guard
+Rear door (double cab),Body panels,1800,4000,rear door
+Rear-hinged cab door (extended cab),Body panels,1500,3500,suicide door freestyle door
+Door check strap,Body panels,80,250,check strap
+Door rubber / seal,Body panels,100,350,weather strip door seal
+Window beltline rubber,Body panels,60,200,window rubber squeegee
+Window channel,Body panels,80,250,glass run channel
+Door / side moulding,Body panels,100,350,moulding
+Door lock barrel / cylinder,Body panels,150,450,lock barrel
+Door striker,Body panels,40,120,striker
+Cab back panel,Body panels,1000,3000,back of cab
+Cab roof skin,Body panels,1500,4000,roof panel
+A-pillar,Body panels,800,2200,a pillar
+B-pillar,Body panels,800,2200,b pillar
+Sill / rocker panel,Body panels,600,1600,sill
+Sill cover,Body panels,200,600,sill trim
+Floor pan,Body panels,800,2200,floor
+Firewall,Body panels,1000,3000,bulkhead
+Inner fender / apron,Body panels,500,1500,apron
+Cowl / scuttle panel,Body panels,300,900,cowl
+Scuttle / wiper cowl grille,Body panels,100,400,wiper cowl
+Front valance,Body panels,300,900,valance
+Cab shell (complete),Body panels,8000,22000,cab body shell
+Load bin side panel,Body panels,1200,3000,bin side
+Load bin floor,Body panels,1500,4000,bin floor
+Load bin headboard / front panel,Body panels,800,2200,bin front panel
+Tailgate handle,Body panels,150,450,tailgate handle
+Tailgate cable / strap,Body panels,80,250,tailgate strap
+Tailgate hinge,Body panels,80,250,tailgate hinge
+Tailgate lock / latch,Body panels,150,450,tailgate latch
+Tailgate top cap / rail cover,Body panels,200,600,tailgate cap spoiler
+Tailgate assist strut,Body panels,300,800,tailgate damper
+Load bin liner / rubberising,Body panels,800,2500,bin liner rubberizing
+Tonneau / roll cover,Body panels,1500,6000,tonneau cover
+Roll bar / sports bar,Body panels,1500,5000,sports bar
+Bin tie-down hooks,Body panels,50,200,tie down
+Spare wheel carrier / winch,Body panels,300,900,spare wheel winch carrier
+Recovery point / tow hook,Body panels,100,400,tow eye
+Number plate bracket,Body panels,50,200,plate holder
+Splash guard,Body panels,50,200,splash
+Engine undertray / bash plate,Body panels,300,1000,undertray bash plate sump guard
+Gearbox / transfer case bash plate,Body panels,300,900,bash plate
+Fuel tank guard,Body panels,300,900,tank guard
+Rock sliders,Body panels,1500,4000,rock sliders
+Roof rack,Body panels,800,3000,roof rack
+Rain gutter / drip rail,Body panels,100,300,rain channel
+Weather shields / window visors,Body panels,200,600,window visors
+Side decals / stripes,Body panels,100,400,decals stickers
+Fuel filler housing,Body panels,100,350,fuel flap housing
+Canopy window,Body panels,400,1200,canopy glass
+Canopy door,Body panels,800,2200,canopy door
+Canopy lock,Body panels,100,350,canopy lock
+Canopy gas strut,Body panels,100,300,canopy strut
+Canopy seal,Body panels,100,300,canopy rubber
+Rear cab window,Glass & mirrors,400,1200,rear window back glass
+Sliding rear window,Glass & mirrors,800,2200,sliding window
+Rear door glass,Glass & mirrors,300,700,rear door glass
+Mirror indicator lens,Glass & mirrors,60,200,mirror indicator
+Mirror base / gasket,Glass & mirrors,50,200,mirror base
+Mirror folding motor,Glass & mirrors,200,600,fold motor
+Towing mirror,Glass & mirrors,400,1200,tow mirror
+Windscreen rubber / seal,Glass & mirrors,100,350,windscreen seal
+Windscreen moulding,Glass & mirrors,100,350,windscreen trim
+Rear-view mirror bracket,Glass & mirrors,30,120,mirror mount
+Sunroof motor,Glass & mirrors,300,900,sunroof motor
+Sunroof (complete),Glass & mirrors,2000,6000,sunroof
+Dash trim panel,Interior,150,500,dash trim
+Dash air vent,Interior,80,300,vent
+Dash speaker grille,Interior,50,200,speaker cover
+Dash top cover,Interior,300,900,dash cover
+Upper glovebox,Interior,200,600,upper glove box
+Glovebox lid / latch,Interior,100,350,glove lid
+Glovebox hinge,Interior,50,150,glove hinge
+Cup holder,Interior,80,300,cupholder
+Ashtray,Interior,50,200,ashtray
+Coin tray,Interior,30,120,tray
+Centre console lid / armrest lid,Interior,150,450,console lid
+Console storage bin,Interior,100,350,storage bin
+Gear lever surround / bezel,Interior,80,300,gear surround bezel
+Handbrake boot / gaiter,Interior,50,200,handbrake boot
+Steering column shroud / cowl,Interior,100,350,column cover
+Horn pad,Interior,100,400,horn pad
+Steering wheel cover,Interior,80,300,wheel cover
+Instrument cluster surround / bezel,Interior,100,350,cluster surround
+Instrument cluster glass / lens,Interior,80,300,cluster glass
+Radio surround / fascia,Interior,100,400,radio fascia
+Double-DIN fascia kit,Interior,200,600,fascia kit
+Switch panel / blank switch,Interior,30,150,switch blank
+Knee panel / lower dash cover,Interior,150,450,knee panel
+Kick panel,Interior,80,250,kick panel
+Sill scuff plate / door sill trim,Interior,80,300,scuff plate
+A-pillar trim,Interior,80,250,pillar trim
+B-pillar trim,Interior,80,250,pillar trim
+C-pillar trim,Interior,80,250,pillar trim
+Grab handle,Interior,50,200,grab handle
+Coat hook,Interior,20,80,hook
+Rear cab wall trim,Interior,150,450,back trim
+Jump seat (extended cab),Interior,300,900,jump seat
+Seat cover set,Interior,300,1200,seat covers
+Seat base / cushion,Interior,300,900,seat cushion
+Seat backrest,Interior,300,900,seat back
+Headrest,Interior,100,400,headrest
+Seat rails / runners,Interior,200,600,seat runners
+Seat adjuster lever,Interior,30,120,seat lever
+Seat recliner handle,Interior,30,120,recline handle
+Seat side trim,Interior,50,200,seat trim
+Seatbelt buckle,Interior,100,300,buckle
+Seatbelt height adjuster,Interior,80,250,belt adjuster
+Door armrest,Interior,100,350,door armrest
+Door pocket,Interior,80,250,door bin
+Window switch bezel,Interior,50,200,switch bezel
+Door speaker grille,Interior,50,200,speaker grille
+Door lock knob / pin,Interior,20,80,lock knob
+Window winder handle,Interior,30,120,winder handle crank
+Door trim clips (pack),Interior,30,120,door clips
+Sun visor clip,Interior,20,80,visor clip
+Roof / overhead console,Interior,150,500,overhead console
+Rubber floor mat,Interior,80,300,rubber mat
+Pedal rubbers / pads,Interior,30,120,pedal pads
+Footrest,Interior,50,150,dead pedal
+Under-seat storage tray,Interior,100,350,storage tray
+Heater / aircon control knob,Interior,30,120,knob
+Headlight bracket / tab repair kit,Lights,80,300,tab repair
+Headlight washer jet,Lights,100,300,washer jet
+Spotlight (each),Lights,200,800,spotlight
+LED light bar,Lights,500,2500,light bar
+Load bin light,Lights,80,300,bin light
+Map / reading light,Lights,80,300,map light
+Door courtesy / puddle light,Lights,50,200,puddle light
+Reverse light,Lights,80,300,reverse lamp
+Rear fog light,Lights,80,300,rear fog
+Side marker light,Lights,50,200,marker light
+Fog light cover / bezel,Lights,50,250,fog cover
+Fog light bracket,Lights,50,200,fog bracket
+Tail light bulb holder,Lights,50,200,bulb holder
+Headlight dust cap,Lights,30,120,dust cap
+LED driver module,Lights,300,900,led module
+Tail light lens,Lights,100,350,lens
+Wheel centre cap,Wheels,30,150,centre cap
+Valve stem,Wheels,10,50,valve
+Wheel nuts (set),Wheels,100,350,wheel nuts
+Locking wheel nut set,Wheels,150,450,lock nuts
+Spare wheel cover,Wheels,100,400,wheel cover
+Wheel spacer (each),Wheels,150,450,spacer
+"Bakkie mag wheel 17–18"" (single)",Wheels,1000,2500,bakkie mag
+Tyres – set of 4 (used),Wheels,1500,4000,tyre set
+Oil filter,Filters & service,60,200,oil filter
+Air filter,Filters & service,100,350,air filter
+Fuel filter,Filters & service,100,400,fuel filter
+Cabin / pollen filter,Filters & service,80,300,cabin filter pollen filter
+"Service kit (oil, air, fuel filter)",Filters & service,300,900,service kit
+Spark plugs (set),Filters & service,120,500,spark plugs
+Wiper blades (pair),Filters & service,100,350,wipers
+Body clips (pack),Clips & fasteners,30,120,body clips
+Trim clips (pack),Clips & fasteners,30,120,trim clips
+Bumper clips (pack),Clips & fasteners,30,120,bumper clips
+Wheel arch liner clips (pack),Clips & fasteners,30,120,arch clips
+Bolt / nut assortment,Clips & fasteners,50,200,bolts nuts
+Grommet / rubber plug,Clips & fasteners,10,60,grommet plug
+Rivets (pack),Clips & fasteners,20,80,rivets
+Number plate screws,Clips & fasteners,10,50,plate screws
+"Model badge (e.g. D-Max, Hilux, Ranger)",Badges & trim,80,300,model badge name badge
+Tailgate lettering,Badges & trim,100,400,tailgate letters
+Grille emblem,Badges & trim,80,300,grille badge
+"Side badge (4x4, Legend, etc.)",Badges & trim,50,200,4x4 badge
+Chrome trim strip,Badges & trim,80,300,chrome trim
+Hybrid / EV battery pack,Hybrid & EV,25000,80000,hybrid battery ev battery
+Inverter / power control unit,Hybrid & EV,5000,15000,inverter
+DC-DC converter,Hybrid & EV,2000,6000,dc dc converter
+Charging port,Hybrid & EV,1500,4500,charge port
+On-board charger,Hybrid & EV,3000,9000,obc charger
+Electric drive motor,Hybrid & EV,10000,30000,electric motor
+Engine – 1.9 / 2.0 / 2.2 diesel bakkie,Engines & drivetrain,25000,48000,1.9 ddi 2.0 bit 2.2 tdci rz4e d-max 1.9
+Engine – 3.0 V6 diesel (Ranger / Amarok),Engines & drivetrain,70000,140000,v6 diesel 3.0 v6 tdi amarok ranger v6
+Engine – petrol bakkie (2.0–2.7),Engines & drivetrain,15000,32000,bakkie petrol engine 2.4 2.7 2.0 petrol
+Gearbox – 5-speed manual (bakkie),Engines & drivetrain,7000,15000,5 speed bakkie box manual
+Gearbox – 6-speed manual (bakkie),Engines & drivetrain,9000,20000,6 speed bakkie box manual
+Gearbox – 6-speed auto (bakkie),Engines & drivetrain,14000,30000,6 speed auto bakkie
+Gearbox – 10-speed auto (Ranger / Everest),Engines & drivetrain,25000,55000,10 speed auto 10r80
+Gearbox – manual 4x4 with transfer case,Engines & drivetrain,12000,26000,4x4 gearbox transfer
+Synchro rings (set),Engines & drivetrain,300,900,synchro synchromesh
+Gearbox input shaft,Engines & drivetrain,800,2200,input shaft
+Gearbox output shaft,Engines & drivetrain,800,2200,output shaft mainshaft
+Gearbox bearing kit,Engines & drivetrain,600,1800,gearbox bearings
+Gearbox rebuild kit,Engines & drivetrain,1500,4500,overhaul kit
+Selector fork,Engines & drivetrain,200,600,shift fork
+Gearbox oil seal,Engines & drivetrain,50,200,output seal input seal
+Diff pinion seal,Engines & drivetrain,60,200,pinion seal
+Diff bearing kit,Engines & drivetrain,500,1500,diff bearings
+Spider gears (set),Engines & drivetrain,600,1800,spider gears
+Rear axle housing (complete),Engines & drivetrain,4000,10000,axle housing banjo
+Front axle housing (solid axle),Engines & drivetrain,5000,12000,solid front axle land cruiser 79
+Swivel hub / knuckle (solid axle),Engines & drivetrain,1500,4000,swivel hub
+Swivel hub seal kit,Engines & drivetrain,200,600,swivel seals
+Front axle birfield / CV (solid axle),Engines & drivetrain,1200,3500,birfield
+Starter ring gear,Engines & drivetrain,300,900,ring gear
+Timing belt / chain cover,Engine parts,150,500,timing cover plastic
+Valve stem seals (set),Engine parts,100,350,stem seals
+Spark plug cover,Engine parts,80,300,coil cover
+Ignition leads (set),Engine parts,150,500,plug leads
+Distributor,Engine parts,500,1500,distributor
+Distributor cap & rotor,Engine parts,100,300,dizzy cap
+Carburettor,Engine parts,800,2500,carb
+Choke cable,Engine parts,50,200,choke
+Accelerator / throttle cable,Engine parts,80,250,accelerator cable
+Fuel shut-off / stop solenoid,Engine parts,200,700,stop solenoid
+Turbo gasket kit,Engine parts,100,350,turbo gaskets
+Turbo heat shield,Engine parts,100,350,turbo shield
+Intake manifold gasket,Engine parts,80,250,inlet gasket
+Vacuum hoses,Engine parts,50,200,vacuum pipe
+Vacuum reservoir / tank,Engine parts,100,300,vacuum tank
+Vacuum switching valve (VSV),Engine parts,150,450,vsv solenoid
+Boost control solenoid,Engine parts,200,600,boost solenoid n75
+EGR solenoid,Engine parts,200,600,egr solenoid
+Coolant temperature gauge sender,Engine parts,80,250,temp sender
+Water outlet / housing,Engine parts,100,350,water neck
+Oil filler neck,Engine parts,80,250,filler neck
+Flywheel housing cover,Engine parts,100,350,bell cover
+Crankshaft front seal,Engine parts,50,200,crank seal
+Rear main seal,Engine parts,80,250,rear crank seal
+Camshaft seal,Engine parts,40,150,cam seal
+Injector seals / washers (set),Engine parts,50,200,injector washers
+Injector clamp,Engine parts,50,200,injector hold down
+Injectors (set of 4),Engine parts,2000,6000,injector set
+Throttle actuator (electronic),Engine parts,600,1800,electronic throttle
+Starter drive / bendix,Electrical,150,450,bendix pinion
+Alternator pulley (OAP),Electrical,200,600,freewheel pulley
+Alternator brushes,Electrical,50,150,brushes
+Relay box (engine bay),Electrical,300,900,relay box
+Wiper linkage,Electrical,300,900,wiper mechanism
+Rear window demister,Electrical,200,600,demister
+Washer jet / nozzle,Electrical,30,120,washer nozzle squirter
+Washer hose,Electrical,30,100,washer pipe
+Dimmer switch,Electrical,80,250,dip switch
+Fog light switch,Electrical,80,250,fog switch
+Seat switch,Electrical,100,350,seat control
+Sunroof switch,Electrical,100,300,sunroof button
+Speedometer cable,Electrical,80,250,speedo cable
+Auxiliary / second battery,Electrical,800,2500,dual battery second battery
+Dual battery kit / isolator,Electrical,600,2000,isolator split charge
+Battery isolator switch,Electrical,100,350,cut off switch
+Inverter (12V to 230V),Electrical,400,1500,power inverter
+Anderson plug / fridge socket,Electrical,80,300,anderson plug
+Aftermarket radio,Electrical,500,2500,radio aftermarket
+Reverse buzzer,Electrical,50,200,buzzer
+Ambient temperature sensor,Electrical,80,250,outside temp sensor
+Cabin temperature sensor,Electrical,100,300,inside temp sensor
+Seatbelt sensor,Electrical,80,250,belt sensor
+Brake pad wear sensor,Electrical,50,200,wear sensor
+Water-in-fuel sensor,Electrical,100,300,fuel water sensor
+Wiring connector / plug (each),Electrical,30,150,plug connector
+Instrument cluster bulbs,Electrical,20,80,dash bulbs
+Mirror sail panel / triangle trim,Body panels,50,200,mirror triangle
+Wiper arm cap / nut cover,Body panels,20,80,wiper cap
+Bumper fog light housing,Body panels,100,350,fog housing
+Tow ball,Body panels,100,300,tow ball
+Tow hitch receiver,Body panels,400,1200,hitch receiver
+Bed rails / bin rails,Body panels,400,1200,bed rail
+Bed rail caps,Body panels,200,700,rail caps
+Load bin drain plug,Body panels,10,50,bin plug
+Tailgate protector / shield,Body panels,150,500,tailgate guard
+Tailgate camera bezel,Body panels,80,300,camera surround
+Rear bumper step pad,Body panels,100,350,step pad
+Rear bumper corner,Body panels,300,900,bumper corner
+Bumper sensor bracket,Body panels,30,120,pdc bracket
+Grille surround / chrome,Body panels,200,700,grille chrome
+Grille insert / mesh,Body panels,150,500,grille mesh
+Body-side cladding,Body panels,200,700,cladding
+Cab corner panel,Body panels,300,900,cab corner
+Door skin,Body panels,600,1600,door skin
+Door hinge pin & bush kit,Body panels,50,200,hinge pin
+Cab rear window seal,Body panels,80,250,back window rubber
+Dropside tray (complete),Body panels,4000,10000,dropside dropsides flatbed tray
+Dropside side gate,Body panels,800,2200,drop side gate
+Dropside headboard,Body panels,800,2200,headboard
+Dropside hinge / latch,Body panels,80,250,dropside latch
+Mud flaps (set of 4),Body panels,150,450,mudflaps
+Rear chassis crossmember,Body panels,600,1600,crossmember
+Snorkel head,Body panels,150,500,snorkel cap
+Winch (electric),Body panels,3000,9000,winch
+Winch bumper / replacement bull bar,Body panels,4000,12000,winch bar
+Canopy roof rack,Body panels,800,2500,canopy rack
+Jerry can holder,Body panels,300,900,jerry can
+Rear swing-out wheel carrier,Body panels,2000,6000,swing out carrier
+Load bin drawer system,Body panels,3000,9000,drawers
+Lockable storage box,Body panels,500,2000,storage box
+Fridge slide,Body panels,800,2500,fridge slide
+Brake master cylinder,Brakes,400,1100,master cylinder
+Brake booster,Brakes,500,1300,booster servo
+Caliper rebuild kit,Brakes,80,300,caliper kit
+Caliper piston,Brakes,80,250,piston
+Brake drums (pair),Brakes,300,800,drums
+Shock absorbers (set of 4),Steering & suspension,1200,3000,shocks set
+Front coil springs (pair),Steering & suspension,400,1000,coils pair
+Coilovers (front pair),Steering & suspension,2000,6000,coilover
+Heavy-duty leaf pack,Steering & suspension,1500,4000,hd leaf pack
+Steering rack boot,Steering & suspension,60,200,rack boot
+Inner tie rod / rack end,Steering & suspension,150,450,rack end
+Camber / alignment bolts,Steering & suspension,80,300,cam bolts
+Torsion bar adjuster,Steering & suspension,100,350,torsion adjuster
+Rear sway bar,Steering & suspension,300,800,rear stabiliser
+Projector headlight,Lights,1500,4500,projector
+Tail light – LED,Lights,800,2200,led tail light
+Reflector – rear bumper,Lights,30,120,reflector
+Reflector – side,Lights,20,80,side reflector
+Number plate light lens,Lights,20,80,plate light lens
+Indicator lens,Lights,50,200,indicator cover
+Bumper indicator,Lights,80,300,bumper indicator
+Rear bench seat (double cab),Interior,1200,3000,rear seat bench
+Rear seat backrest,Interior,500,1500,rear backrest
+Rear seat cushion,Interior,500,1400,rear cushion
+Rear headrest,Interior,100,350,rear headrest
+Rear seat latch,Interior,80,250,seat latch
+Rear seatbelt,Interior,250,650,rear belt
+Seatbelt receiver (rear),Interior,80,250,rear buckle
+Inside door handle bezel,Interior,30,120,handle surround
+Dash storage lid,Interior,80,250,dash lid
+Sunglass holder,Interior,50,200,sunglass
+Interior light lens,Interior,20,80,dome lens
+Steering wheel – multifunction / leather,Interior,800,2500,leather steering
+Paddle shifters,Interior,300,900,paddles
+Gear knob (auto),Interior,150,450,auto knob
+Shift indicator panel,Interior,100,350,prnd panel
+Floor console (complete),Interior,800,2200,console complete
+Rear AC vent,Interior,80,300,rear vent
+Rear console,Interior,200,600,rear console
+"Tyre – all-terrain (used, each)",Wheels,500,1300,at tyre all terrain
+"Tyre – mud-terrain (used, each)",Wheels,600,1500,mt tyre mud terrain
+Tyre – new (each),Wheels,1200,3500,new tyre
+"Steel rim – bakkie 15–16"" (single)",Wheels,300,700,bakkie rim steel
+Hub grease cap,Wheels,30,100,dust cap hub
+Electronic parking brake motor,Brakes,600,1500,epb electric handbrake motor
+Supercharger,Engines & drivetrain,8000,20000,supercharger blower kompressor
+DSG mechatronic unit,Engines & drivetrain,6000,15000,mechatronic mechatronics dsg unit
+Air suspension strut,Steering & suspension,2000,6000,air strut air bag suspension
+Air suspension compressor,Steering & suspension,1500,4000,air compressor suspension
+Clutch cable,Engines & drivetrain,150,350,clutch cable
+Roof panel,Body panels,1500,4000,roof skin roof panel
+Quarter panel / rear fender,Body panels,1200,3000,quarter panel rear fender rear wing
+Chassis (car),Body panels,5000,15000,chassis frame
+Boot floor,Body panels,800,2000,boot floor
+Front panel / headlight surround,Body panels,300,800,front panel headlight surround
+Rear diffuser,Body panels,300,900,diffuser
+Side skirts (pair),Body panels,600,1500,side skirts
+Roof crossbars,Body panels,500,1500,crossbars roof bars
+Sliding door (van),Body panels,3000,7000,sliding door
+Sliding door rollers / track,Body panels,300,800,sliding door roller track
+Rear barn doors (van),Body panels,2500,6000,barn doors rear doors van
+Tail light – inner (boot lid),Lights,300,800,inner tail light boot light
+Headlight washer pump / jets,Lights,200,600,headlight washer
+Rear wiper motor,Electrical,300,700,rear wiper
+Comfort / convenience module,Electrical,500,1500,comfort module convenience module
+Gateway module,Electrical,500,1500,gateway module can
+Knee airbag,Electrical,500,1200,knee airbag
+Bluetooth / telephone module,Electrical,300,800,bluetooth module phone module
+Navigation unit,Electrical,1000,3000,navigation unit nav sat nav
+CD changer,Electrical,300,900,cd changer
+Radiator fan control module,Electrical,400,1200,fan module fan controller
+Head-up display (HUD),Electrical,1500,4000,hud head up display
+Keyless entry antenna,Electrical,150,400,keyless antenna
+Ignition switch (electrical),Electrical,150,400,ignition switch
+Boot release motor,Electrical,150,400,boot release tailgate motor
+Seat heater module,Electrical,200,600,seat heater
+Radiator & fan assembly,Cooling & AC,1500,3500,radiator fan assembly complete cooling pack
+Auxiliary water pump,Cooling & AC,300,800,aux water pump electric water pump
+Fuel cooler,Fuel & exhaust,200,500,fuel cooler
+Fuel rail (petrol),Fuel & exhaust,300,800,fuel rail petrol rail
+Exhaust system – complete,Fuel & exhaust,1500,4000,full exhaust complete exhaust system
+Carbon canister,Fuel & exhaust,150,400,charcoal canister evap
+Third-row seat,Interior,1500,3500,third row seat 7 seater
+Boot trim / liner,Interior,200,600,boot trim boot liner
+Boot floor cover,Interior,150,400,boot floor cover
+Cargo cover / blind,Interior,300,800,cargo cover luggage blind
+Front cut with engine,Complete & accessories,20000,50000,front cut with engine nose cut engine
+Complete vehicle for stripping,Complete & accessories,15000,60000,stripping strip vehicle complete car whole car scrap
+Body shell (stripped),Complete & accessories,5000,15000,body shell shell
+Tool kit / warning triangle,Complete & accessories,50,200,tool kit warning triangle
+Service book / owner's manual,Complete & accessories,100,300,manual service book
+Other – small part (clip / cover / trim / cap),Other,30,250,other small part piece clip cover trim cap lid bracket knob plastic rubber misc anything
+Other – medium part (bracket / module / panel),Other,250,1200,other medium part module unit bracket assembly misc
+Other – large part (assembly / panel / unit),Other,1200,5000,other large part assembly misc
