@@ -67,7 +67,23 @@ With no code, the **Model** box lists the selected make's models. Unknown codes 
 | Vehicle age | ≤3 yrs ×1.35 · 4–6 ×1.15 · 7–10 ×1.0 · 11–15 ×0.85 · 16+ ×0.7 |
 | Market adjust | −40% to +60% (Settings) |
 
-The base price book (200+ parts) lives in the `P` array in `ui/index.html`. Each row is `[name, category, low, high, search aliases]` for a standard car in good used condition, 7–10 years old. These are rough starting figures. Tune them against real JEG sales.
+### The parts list (800+ parts)
+
+Every part lives in **`parts.csv`**: one row per part with `name, category, low, high, aliases`. It covers complete engines and gearboxes down to the small stuff (fuse box covers, engine covers, clips, trims, caps, badges, dropside latches), across 16 categories, with extra bakkie and 4x4 parts.
+
+- `low` / `high`: rough used price in rand for a standard vehicle in good condition, 7–10 years old. The app then adjusts for make, body type (bakkie ×1.15), condition and age.
+- `aliases`: other words people use for the part, so search finds it (e.g. `fuse lid relay box cover`).
+
+**Add or change a part:** open `parts.csv` in Excel or Google Sheets, edit, save as CSV, then run:
+
+```bash
+python3 build-parts.py   # writes the price book into ui/index.html
+python3 build-web.py     # rebuilds the phone/web version
+```
+
+Then rebuild the exe (below) and the APK.
+
+**Not in the list?** Search still never comes up empty: the app offers **Other – small / medium / large part**, prices it by size, and keeps the name you typed on the ticket and the quote.
 
 ### AI second opinion (optional)
 
