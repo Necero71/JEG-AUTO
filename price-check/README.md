@@ -67,7 +67,7 @@ With no code, the **Model** box lists the selected make's models. Unknown codes 
 | Vehicle age | ≤3 yrs ×1.35 · 4–6 ×1.15 · 7–10 ×1.0 · 11–15 ×0.85 · 16+ ×0.7 |
 | Market adjust | −40% to +60% (Settings) |
 
-### The parts list (800+ parts)
+### The parts list (850 parts)
 
 Every part lives in **`parts.csv`**: one row per part with `name, category, low, high, aliases`. It covers complete engines and gearboxes down to the small stuff (fuse box covers, engine covers, clips, trims, caps, badges, dropside latches), across 16 categories, with extra bakkie and 4x4 parts.
 

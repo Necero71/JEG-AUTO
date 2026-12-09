@@ -1,5 +1,5 @@
 /* JEG Price Check service worker: works offline, updates on next open */
-const VERSION = 'jeg-price-411572e5f1';
+const VERSION = 'jeg-price-e222fbb2e4';
 const SHELL = ["./", "index.html", "manifest.webmanifest", "ui/logo.png", "ui/sora-latin-400-normal.woff2", "ui/sora-latin-600-normal.woff2", "ui/sora-latin-800-normal.woff2", "../assets/icons/icon-192.png", "../assets/icons/apple-touch-icon.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
